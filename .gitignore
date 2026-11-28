@@ -1,0 +1,17 @@
+# Clé API et secrets : ne JAMAIS publier
+.env
+.streamlit/secrets.toml
+
+# Environnement Python local (se recrée avec requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# PDF de test téléchargés (lourds, on ne les met pas sur GitHub)
+donnees/
+
+# Fichiers système macOS
+.DS_Store
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json

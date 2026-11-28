@@ -1,0 +1,7 @@
+# Bibliothèques Python nécessaires au projet
+streamlit      # interface web
+anthropic      # accès à l'API Claude
+pypdf          # lecture du texte des PDF
+fonttools      # aide pypdf à lire certaines polices (évite des avertissements)
+python-dotenv  # lecture de la clé API dans le fichier .env
+pandas         # tableaux de résultats
