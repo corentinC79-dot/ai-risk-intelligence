@@ -116,4 +116,5 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
   - AXA : 25/25 vérifiés. Test de l'affichage avec 2 risques piégés (mauvaise page, citation inventée) → bien corrigé / écarté.
 - [x] V1 — étape 5 : affichage (fait avec les étapes 3 et 4).
 - [ ] V1 — étape 6 : nouvelle analyse AXA réelle (pour vérifier la prise en compte de Solvabilité II) puis 1 à 2 autres rapports (idéalement une banque, pour Bâle III).
-- [ ] Test manuel de l'utilisateur dans le navigateur (import du PDF + clic sur « Lancer l'analyse »).
+- [x] Test manuel de l'utilisateur dans l'appli : OK (« parfait pour un début »).
+- [x] Code sur GitHub : dépôt **privé** https://github.com/corentinC79-dot/ai-risk-intelligence (branche `main`). Identité git du dépôt : `corentinC79-dot` + e-mail anonyme GitHub (noreply). Connexion via `gh` (déjà faite). Pour sauvegarder : commit puis `git push`.
