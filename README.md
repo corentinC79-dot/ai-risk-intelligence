@@ -12,16 +12,21 @@ L'outil lit le chapitre « Facteurs de risque » d'un document d'enregistrement 
 
 ## Fonctionnalités
 
-| Onglet | Ce qu'il fait |
-|---|---|
-| 🔎 **Risques** | Liste des risques avec filtres, recherche, fiche détaillée et **extrait cité avec sa page** |
-| 🧭 **Matrice** | Notes probabilité × impact (1 à 4) **modifiables par l'analyste**, matrice 4×4 colorée, classement |
-| 📊 **Tableau de bord** | Graphiques : risques par catégorie et niveau, top 10, référentiels, criticité moyenne |
-| 💬 **Questions** | Moteur de recherche dans le document : la réponse est **toujours un passage exact**, avec sa page |
-| 📰 **Signaux faibles** | Veille d'actualité gratuite (Google Actualités) classée par thème de risque et reliée aux risques du rapport |
-| ⚖️ **Comparer** | Profil de risque de deux entreprises côte à côte (ex. un assureur et une banque) |
-| 📄 **Rapports & exports** | Rapport PDF (synthèse, méthodologie, matrice, fiches), registre Excel, sauvegarde de l'analyse |
-| 📚 **Glossaire** | Référentiels et notions clés de la gestion des risques |
+Navigation latérale en quatre sections, conçue comme un outil professionnel :
+
+| Section | Page | Ce qu'elle fait |
+|---|---|---|
+| **Analyse** | 📊 Vue d'ensemble | Indicateurs clés, synthèse automatique, mini-matrice, risques prioritaires, répartition par catégorie |
+| | 📋 Registre des risques | Tableau filtrable : clic sur une ligne → **fiche détaillée** avec l'extrait cité et sa page |
+| | 🧭 Matrice de criticité | Matrice 4×4 et notes probabilité × impact **modifiables par l'analyste** (prises en compte partout) |
+| **Approfondir** | 🔍 Questions au document | Recherche dans le texte : la réponse est **toujours un passage exact**, avec sa page |
+| | 📰 Veille & signaux faibles | Actualité gratuite (Google Actualités) classée par thème de risque et reliée aux risques du rapport |
+| | ⚖️ Comparaison | Profil de risque de deux entreprises côte à côte |
+| **Livrables** | ⬇️ Rapports & exports | Rapport PDF, registre Excel, sauvegarde de l'analyse |
+| **Démarrer** | ➕ Nouvelle analyse | Exemples, import guidé d'un rapport PDF en 3 étapes, réouverture d'une sauvegarde |
+| | 📖 Méthode & glossaire | Méthode, règles de notation, référentiels et notions clés |
+
+Interface responsive (ordinateur et téléphone), sans inscription.
 
 Deux analyses d'exemple (AXA et Société Générale, URD 2025) sont **déjà chargées** : on peut explorer l'outil en un clic, sans rien télécharger.
 
@@ -99,7 +104,11 @@ Tous les tests sont gratuits et fonctionnent sans internet ni PDF réel :
 ## Structure du code
 
 ```
-app.py              interface (onglets, menu de gauche)
+app.py              point d'entrée : navigation et panneau « analyse en cours »
+vues.py             les pages de l'appli
+ui.py               design : styles, cartes, badges, matrice
+etat.py             analyse en cours et notes de l'analyste (partagées entre les pages)
+assets/             logo
 lecture_pdf.py      lecture du PDF page par page, détection du chapitre des risques
 moteur_regles.py    moteur d'analyse gratuit (intitulés en gras, catégories, notation)
 verification.py     vérification des extraits dans le PDF (anti-invention)

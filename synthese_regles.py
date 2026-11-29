@@ -41,7 +41,7 @@ def rediger_synthese_gratuite(risques, contexte):
     moyennes = {c: sum(r["score"] for r in risques if r["categorie"] == c) / cats[c] for c in cats}
     plus_lourde = max(moyennes, key=moyennes.get)
     refs = Counter(ref for r in risques for ref in r["referentiels"])
-    vue = (f"L'analyse de {contexte['document']} (pages {contexte['pages']}) a retenu {n} risques, "
+    vue = (f"L'analyse du document « {contexte['document']} » (pages {contexte['pages']}) a retenu {n} risques, "
            f"chacun justifié par un extrait vérifié du document : {repartition_cat}. "
            f"En criticité, on compte {repartition_niv}. "
            f"Les risques {LIBELLES[dominante]} sont les plus nombreux ({nb_dominante} sur {n}), "

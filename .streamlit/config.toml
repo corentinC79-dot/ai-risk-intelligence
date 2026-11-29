@@ -9,3 +9,7 @@ font = "sans serif"
 
 [server]
 maxUploadSize = 100
+
+[client]
+# Cache les boutons techniques de Streamlit (Deploy, menu développeur)
+toolbarMode = "minimal"
