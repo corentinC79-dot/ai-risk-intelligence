@@ -89,7 +89,8 @@ Structure prévue :
 ```
 app.py            → interface Streamlit
 lecture_pdf.py    → extraction du texte page par page
-analyse.py        → appel à Claude
+analyse.py        → appel à Claude (fonction commune `appeler_claude`)
+synthese.py       → V3 : synthèse du rapport rédigée par Claude
 verification.py   → vérification des extraits dans le PDF (anti-invention)
 prompts.py        → instructions données à Claude (méthode d'analyse)
 criticite.py      → V2 : score, niveau et matrice de criticité
@@ -180,7 +181,10 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
   - Tests : affichage en mode test sans erreur ; vérification visuelle dans le navigateur avec une copie de démonstration (résultat AXA chargé automatiquement) : modification de R8 (P 1 → 3) → 1/24 ajustée, R8 déplacé dans la matrice, compteurs mis à jour ; retour aux notes IA → 0/24.
 - [x] V2 — étape 4 : testée par l'utilisateur dans l'appli : « la base est bien ». Détails (nombre de risques, Solvabilité II cité ou non) non relevés.
 - **V2 terminée.**
-- [ ] V3 — plan validé (PDF + synthèse IA). Étape 1 à faire : `synthese.py`.
+- [x] V3 — plan validé (PDF + synthèse IA).
+- [x] V3 — étape 1 : synthèse. `analyse.py` : appel à Claude factorisé dans `appeler_claude(consignes, message, schema, effort)` (réutilisé par l'analyse et la synthèse). `prompts.py` : `CONSIGNES_SYNTHESE` (règle de source unique : seulement les risques retenus et leurs notes finales) + `construire_message_synthese`. `synthese.py` : `rediger_synthese` (vue d'ensemble, risques prioritaires, points d'attention), effort `medium`, numéros R… inconnus retirés (`ids_inconnus`).
+  - Test réel sur le résultat AXA p. 300-307 avec une correction simulée (R8 P1 → 3) : 17 s, 0,06 $. Chiffres de la synthèse contrôlés (17 financiers / 4 opérationnels / 3 réglementaires ; 2 critiques / 6 élevés / 16 modérés) : exacts. La correction de l'analyste est bien prise en compte et même signalée comme « à documenter ».
+- [ ] V3 — étape 2 : `rapport_pdf.py` (reportlab).
 
 ## Idées pour plus tard
 - **Refonte visuelle de l'appli** (demandée par l'utilisateur : « un site très beau »), à faire après les fonctionnalités. Pistes : thème Streamlit personnalisé (`.streamlit/config.toml` : couleurs, police), en-tête soigné, cartes pour les indicateurs, matrice plus graphique, mise en page par onglets (Import · Risques · Matrice · Rapport). Garder l'avertissement « un professionnel valide » bien visible.

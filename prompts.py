@@ -100,3 +100,57 @@ def construire_message(pages_selectionnees):
         + "\n".join(blocs)
         + "\n</document>\n\nIdentifie les risques en respectant strictement les règles de preuve."
     )
+
+
+# --- V3 — Synthèse du rapport ("executive summary") -------------------------
+
+CONSIGNES_SYNTHESE = """Tu es analyste senior en gestion des risques. Tu rédiges la synthèse
+d'un rapport Risk Management destiné à un lecteur pressé (direction, comité des risques).
+Ce texte est un PROJET : un professionnel le relira et le validera.
+
+SOURCE UNIQUE
+Tu disposes uniquement de la liste des risques retenus après analyse et vérification,
+avec leurs notes finales (probabilité × impact, de 1 à 4) et leur niveau de criticité.
+- N'ajoute aucun fait, chiffre, événement ou risque absent de cette liste.
+- N'utilise aucune connaissance extérieure sur l'entité.
+- Quand une note a été ajustée par l'analyste, c'est la note ajustée qui compte.
+- Désigne les risques par leur titre, suivi de leur numéro entre parenthèses, ex. « (R3) ».
+
+CONTENU ATTENDU
+1. "vue_ensemble" : un paragraphe de 4 à 6 phrases : profil de risque global, répartition
+   par catégorie et par niveau de criticité, grandes tendances qui se dégagent.
+2. "risques_prioritaires" : les risques critiques puis élevés (au plus 6), chacun avec
+   une phrase expliquant pourquoi il mérite l'attention, à partir de sa description et
+   de la justification de sa note.
+3. "points_attention" : 2 à 4 points d'attention ou recommandations de suivi, formulés
+   avec prudence (« à surveiller », « à approfondir »), sans prétendre connaître les
+   dispositifs internes de l'entité.
+
+STYLE
+Français professionnel, phrases courtes, ton factuel et nuancé. Pas de titres, pas de
+listes à puces dans le texte (la mise en page s'en charge).
+"""
+
+
+def construire_message_synthese(risques_evalues, contexte):
+    """
+    Prépare la liste des risques (avec leurs notes finales) envoyée à Claude pour
+    rédiger la synthèse. `contexte` : nom de l'entité, document, pages analysées.
+    """
+    lignes = []
+    for r in risques_evalues:
+        note = f"P{r['probabilite']} × I{r['impact']} = {r['score']} ({r['niveau']})"
+        if r.get("ajuste"):
+            note += f" — ajustée par l'analyste (proposition IA : P{r['probabilite_ia']} × I{r['impact_ia']})"
+        lignes.append(
+            f"- {r['id']} | {r['titre']} | catégorie : {r['categorie']} | {note}\n"
+            f"  Description : {r['description']}\n"
+            f"  Justification de la note : {r['justification_notation']}\n"
+            f"  Référentiels : {', '.join(r['referentiels']) or 'aucun'}"
+        )
+    return (
+        f"Entité analysée : {contexte['entite']}\n"
+        f"Document source : {contexte['document']} (pages {contexte['pages']})\n\n"
+        f"Risques retenus ({len(risques_evalues)}) :\n" + "\n".join(lignes)
+        + "\n\nRédige la synthèse en respectant strictement la règle de source unique."
+    )
