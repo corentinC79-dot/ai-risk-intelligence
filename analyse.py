@@ -43,8 +43,13 @@ SCHEMA_RISQUES = {
                         "type": "array",
                         "items": {"type": "string", "enum": REFERENTIELS},
                     },
+                    # V2 — notation proposée par Claude (de 1 à 4), à valider par l'analyste
+                    "probabilite": {"type": "integer", "enum": [1, 2, 3, 4]},
+                    "impact": {"type": "integer", "enum": [1, 2, 3, 4]},
+                    "justification_notation": {"type": "string"},
                 },
-                "required": ["titre", "categorie", "description", "extrait", "page", "referentiels"],
+                "required": ["titre", "categorie", "description", "extrait", "page", "referentiels",
+                             "probabilite", "impact", "justification_notation"],
                 "additionalProperties": False,
             },
         }

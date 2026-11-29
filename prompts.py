@@ -11,6 +11,28 @@ REFERENTIELS = ["COSO", "ISO 31000", "Bâle III", "Solvabilité II", "DORA", "AI
 # Les trois catégories de risques demandées en V1.
 CATEGORIES = ["financier", "operationnel", "reglementaire"]
 
+# V2 — Échelles de notation (4 niveaux, validées par l'utilisateur).
+# Elles servent à la fois dans les consignes à Claude et dans l'interface.
+NIVEAUX = {1: "Faible", 2: "Modéré", 3: "Élevé", 4: "Très élevé"}
+
+ECHELLE_PROBABILITE = {
+    1: "peu probable",
+    2: "possible",
+    3: "probable",
+    4: "quasi certain ou déjà en cours de matérialisation",
+}
+
+ECHELLE_IMPACT = {
+    1: "effet limité, absorbable dans l'activité courante",
+    2: "effet notable sur une activité ou un résultat",
+    3: "effet significatif sur les résultats, la solvabilité ou la réputation du groupe",
+    4: "menace sur la solvabilité, la continuité d'activité, ou sanction majeure",
+}
+
+
+def _texte_echelle(echelle):
+    return "\n".join(f"  {n} ({NIVEAUX[n]}) : {d}" for n, d in echelle.items())
+
 
 CONSIGNES_SYSTEME = f"""Tu es analyste senior en gestion des risques et conformité.
 Tu assistes un professionnel qui validera ton travail : tu ne décides pas, tu proposes
@@ -41,6 +63,21 @@ Laisse la liste vide si aucun ne s'applique clairement.
 Attention au type d'entité : Bâle III s'applique aux banques, Solvabilité II aux
 assureurs et réassureurs. Ne cite pas un référentiel prudentiel qui ne concerne pas
 l'entité analysée.
+
+NOTATION (proposition, validée ensuite par l'analyste)
+Pour chaque risque, propose une note de probabilité et une note d'impact de 1 à 4.
+Probabilité, sur un horizon de 1 à 3 ans :
+{_texte_echelle(ECHELLE_PROBABILITE)}
+Impact pour l'entité :
+{_texte_echelle(ECHELLE_IMPACT)}
+Règles de notation :
+1. Appuie-toi uniquement sur le document : ordre de présentation des risques (les
+   entreprises présentent souvent leurs risques par ordre d'importance), montants et
+   sensibilités chiffrés, vocabulaire employé (« significatif », « majeur »…),
+   événements déjà survenus, mesures de maîtrise décrites.
+2. Évite de tout noter au même niveau : différencie les risques entre eux.
+3. Rédige une justification courte (1 à 2 phrases) qui cite les éléments du document
+   utilisés. Si le document donne peu d'éléments, dis-le explicitement.
 
 FORMAT
 - Identifie entre 10 et 25 risques, les plus significatifs, sans doublons.
