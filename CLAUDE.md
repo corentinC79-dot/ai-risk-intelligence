@@ -91,10 +91,11 @@ app.py            → interface Streamlit
 lecture_pdf.py    → extraction du texte page par page
 analyse.py        → appel à Claude (fonction commune `appeler_claude`)
 synthese.py       → V3 : synthèse du rapport rédigée par Claude
+rapport_pdf.py    → V3 : mise en page du rapport PDF
 verification.py   → vérification des extraits dans le PDF (anti-invention)
 prompts.py        → instructions données à Claude (méthode d'analyse)
 criticite.py      → V2 : score, niveau et matrice de criticité
-tests/            → tests automatiques gratuits (.venv/bin/python tests/test_verification.py, tests/test_criticite.py)
+tests/            → tests automatiques gratuits (.venv/bin/python tests/test_verification.py, tests/test_criticite.py, tests/test_rapport_pdf.py)
 ```
 
 **Prérequis côté utilisateur** : créer une clé API sur console.anthropic.com (compte + moyen de paiement, coût de quelques centimes à quelques euros par rapport analysé), puis la coller dans un fichier `.env` (copie de `.env.example`).
@@ -184,7 +185,9 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 - [x] V3 — plan validé (PDF + synthèse IA).
 - [x] V3 — étape 1 : synthèse. `analyse.py` : appel à Claude factorisé dans `appeler_claude(consignes, message, schema, effort)` (réutilisé par l'analyse et la synthèse). `prompts.py` : `CONSIGNES_SYNTHESE` (règle de source unique : seulement les risques retenus et leurs notes finales) + `construire_message_synthese`. `synthese.py` : `rediger_synthese` (vue d'ensemble, risques prioritaires, points d'attention), effort `medium`, numéros R… inconnus retirés (`ids_inconnus`).
   - Test réel sur le résultat AXA p. 300-307 avec une correction simulée (R8 P1 → 3) : 17 s, 0,06 $. Chiffres de la synthèse contrôlés (17 financiers / 4 opérationnels / 3 réglementaires ; 2 critiques / 6 élevés / 16 modérés) : exacts. La correction de l'analyste est bien prise en compte et même signalée comme « à documenter ».
-- [ ] V3 — étape 2 : `rapport_pdf.py` (reportlab).
+- [x] V3 — étape 2 : `rapport_pdf.py` (reportlab, Helvetica + `nettoyer` : caractères hors cp1252 remplacés ou retirés, &, <, > échappés). `generer_rapport_pdf(risques, ecartes, synthese, contexte)` → octets du PDF. Contenu : page de garde + avertissement, synthèse (chiffres clés colorés, vue d'ensemble, prioritaires, points d'attention), méthodologie + échelles, matrice 4×4 colorée, classement, fiches détaillées (bandeau coloré, citation encadrée, statut de vérification, notation IA/ajustée, justification), annexe des risques écartés. Pied de page « projet assisté par IA, à valider » + numéro de page.
+  - `tests/test_rapport_pdf.py` : 23/23 (contenu relu dans le PDF, note ajustée, page corrigée, caractères spéciaux). Vérification visuelle des pages (rendu en images) sur le résultat AXA : 15 pages, propre ; Solvabilité II bien cité sur AXA.
+- [ ] V3 — étape 3 : section « 5. Rapport » dans `app.py`.
 
 ## Idées pour plus tard
 - **Refonte visuelle de l'appli** (demandée par l'utilisateur : « un site très beau »), à faire après les fonctionnalités. Pistes : thème Streamlit personnalisé (`.streamlit/config.toml` : couleurs, police), en-tête soigné, cartes pour les indicateurs, matrice plus graphique, mise en page par onglets (Import · Risques · Matrice · Rapport). Garder l'avertissement « un professionnel valide » bien visible.

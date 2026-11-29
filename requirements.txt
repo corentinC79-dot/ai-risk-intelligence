@@ -5,3 +5,4 @@ pypdf          # lecture du texte des PDF
 fonttools      # aide pypdf à lire certaines polices (évite des avertissements)
 python-dotenv  # lecture de la clé API dans le fichier .env
 pandas         # tableaux de résultats
+reportlab      # création du rapport PDF (V3)
