@@ -1,0 +1,347 @@
+{
+ "contexte": {
+  "entite": "Société Générale",
+  "document": "Document d'enregistrement universel 2025 de Société Générale",
+  "pages": "167 à 179",
+  "debut": 167,
+  "fin": 179,
+  "source": "exemple"
+ },
+ "infos": {
+  "modele": "Moteur de règles (gratuit, sans IA)",
+  "tokens_entree": 0,
+  "tokens_sortie": 0,
+  "cout_estime_dollars": 0.0,
+  "type_entite": "banque"
+ },
+ "risques": [
+  {
+   "titre": "Le contexte économique, social et financier international, les tensions géopolitiques…",
+   "categorie": "financier",
+   "description": "Le Groupe étant un établissement financier d’envergure mondiale, ses activités sont sensibles à l’évolution des marchés financiers et à l’environnement économique en Europe, aux États‑Unis et dans le reste du monde. Le Groupe exerce 41% de son activité en France (en termes de produit net bancaire au titre de l’exercice clos le 31 décembre 2024), 36% en Europe, 9% en zone Amériques et 14% dans l…",
+   "extrait": "Le contexte économique, social et financier international, les tensions géopolitiques ainsi que l’environnement des marchés sur lesquels le Groupe opère pourraient avoir un impact significatif sur ses activités, sa situation financière et ses résultats",
+   "page": 168,
+   "referentiels": [],
+   "probabilite": 3,
+   "impact": 4,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 4 : l'intitulé vise 3 dimensions (résultats, solvabilité…); vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 168,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Réalisation par le Groupe de ses objectifs stratégiques et financiers communiqués au…",
+   "categorie": "financier",
+   "description": "être une banque robuste : simplifier le portefeuille d’activités, assurer une allocation et une utilisation du capital performantes, améliorer l’efficacité opérationnelle et maintenir une gestion des risques aux meilleurs standards ; W promouvoir les activités performantes et durables : exceller dans ce que nous choisissons de faire, être un leader de l’ESG, renforcer la culture de la performan…",
+   "extrait": "réalisation par le Groupe de ses objectifs stratégiques et financiers communiqués au marché pourrait avoir un effet défavorable sur son activité et ses résultats Lors du Capital Markets Day, le Groupe a présenté son plan stratégique : Ce plan stratégique se traduit par les objectifs financiers suivants :",
+   "page": 168,
+   "referentiels": [
+    "Bâle III"
+   ],
+   "probabilite": 3,
+   "impact": 3,
+   "justification_notation": "Probabilité 3 : le texte évoque un risque déjà matérialisé ou en cours. Impact 3 : l'intitulé vise 3 dimensions (résultats, solvabilité…).",
+   "page_citee": 168,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Le Groupe est soumis à un cadre réglementaire étendu dans les pays où il est présent…",
+   "categorie": "reglementaire",
+   "description": "Le Groupe applique les réglementations des juridictions où il exerce ses activités. Cela concerne les réglementations française, européenne, américaine, mais aussi d’autres réglementations locales, compte tenu entre autres des activités transfrontalières du Groupe.",
+   "extrait": "Le Groupe est soumis à un cadre réglementaire étendu dans les pays où il est présent et les modifications de ce cadre réglementaire pourraient avoir un effet négatif sur l’activité, la situation financière, les coûts du Groupe, et l’environnement financier et économique dans lequel il opère",
+   "page": 169,
+   "referentiels": [],
+   "probabilite": 3,
+   "impact": 2,
+   "justification_notation": "Probabilité 3 : le texte évoque un risque déjà matérialisé ou en cours. Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 169,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une intensification de la concurrence, par des acteurs bancaires et non bancaires",
+   "categorie": "financier",
+   "description": "Du fait de son activité internationale, le Groupe est confronté à une concurrence intense sur les marchés locaux et internationaux dans lesquels il opère, que ce soit de la part d’acteurs bancaires ou non bancaires. À ce titre, le Groupe est exposé au risque de ne pas parvenir à conserver ou développer ses parts de marché dans ses différentes activités.",
+   "extrait": "Une intensification de la concurrence, par des acteurs bancaires et non bancaires, pourrait avoir un effet défavorable sur l’activité et les résultats du Groupe, tant sur son marché domestique français qu’à l’international",
+   "page": 171,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 171,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Le Groupe est assujetti à la réglementation relative aux procédures de résolution, ce",
+   "categorie": "reglementaire",
+   "description": "La directive 2014/59/UE du Parlement européen et du Conseil de l’Union européenne du 15 mai 2014 (DRRB), relative au redressement et à la résolution des banques, et le règlement (UE) n° 806/2014 du Parlement européen et du Conseil de l’Union européenne du 15 juillet 2014 (le règlement MRU, Mécanisme de Résolution Unique) définissent un cadre respectivement à l’échelle de l’Union européenne et d…",
+   "extrait": "Le Groupe est assujetti à la réglementation relative aux procédures de résolution, ce qui pourrait avoir un effet négatif sur ses activités et la valeur de ses instruments financiers en cas de mise en résolution par les autorités",
+   "page": 171,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : menace évoquée sur la solvabilité ou la continuité.",
+   "page_citee": 171,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Les facteurs de risques environnementaux, sociaux et de gouvernance (ESG), et en…",
+   "categorie": "financier",
+   "description": "Les risques environnementaux, sociaux et de gouvernance (ESG) sont définis comme les risques découlant des impacts actuels ou futurs des facteurs ESG sur les contreparties, les actifs investis des établissements financiers ou son compte propre. Les risques ESG sont vus comme des facteurs potentiellement aggravant des catégories traditionnelles de risques (notamment risque de crédit, risque de c…",
+   "extrait": "Les facteurs de risques environnementaux, sociaux et de gouvernance (ESG), et en particulier liés au changement climatique sont susceptibles d’impacter les activités, les résultats et la situation financière du Groupe à court, moyen et long terme",
+   "page": 172,
+   "referentiels": [
+    "COSO"
+   ],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : l'intitulé vise 3 dimensions (résultats, solvabilité…).",
+   "page_citee": 172,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Le facteur de risque pays et l’évolution des contextes réglementaires, politiques,…",
+   "categorie": "financier",
+   "description": "Du fait de ses activités à l’international, le Groupe est exposé au facteur aggravant qu’est le risque pays. Le risque pays se manifeste dès lors qu’une exposition (créances, titres, garanties, dérivés) est susceptible de subir une évolution défavorable du fait de changements des conditions du pays et par exemple réglementaires, politiques, économiques, sociales et financières.",
+   "extrait": "Le facteur de risque pays et l’évolution des contextes réglementaires, politiques, économiques, sociaux et financiers d’une région ou d’un pays pourraient avoir un effet défavorable sur la situation financière du Groupe",
+   "page": 172,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 172,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Le Groupe est exposé à des risques de crédit, de contrepartie et de concentration…",
+   "categorie": "financier",
+   "description": "Du fait de ses Activités de Financement ou de ses Activités de Marché, le Groupe est exposé de manière importante aux risques de crédit et de contrepartie. Le Groupe pourrait ainsi subir des pertes en cas de défaillance d’une ou plusieurs contreparties, notamment si le Groupe rencontrait des difficultés juridiques ou autres pour exercer les sûretés affectées à ses expositions ou si la valeur de…",
+   "extrait": "Le Groupe est exposé à des risques de crédit, de contrepartie et de concentration susceptibles d’avoir un effet défavorable significatif sur son activité, sa situation financière et ses résultats",
+   "page": 173,
+   "referentiels": [],
+   "probabilite": 3,
+   "impact": 4,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 4 : l'intitulé vise 3 dimensions (résultats, solvabilité…); vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 173,
+   "verification": "verifie"
+  },
+  {
+   "titre": "La solidité financière et le comportement des autres institutions financières et…",
+   "categorie": "financier",
+   "description": "Les institutions financières et autres acteurs de marché (banques commerciales ou d’investissement, assureurs‑crédits, fonds communs de placement, fonds alternatifs, clients institutionnels, chambres de compensation, prestataires de services d’investissement, etc.) constituent des contreparties importantes du Groupe sur les marchés de capitaux ou les marchés interbancaires. Les établissements e…",
+   "extrait": "La solidité financière et le comportement des autres institutions financières et acteurs de marché pourraient avoir un effet défavorable sur l’activité du Groupe",
+   "page": 173,
+   "referentiels": [
+    "DORA"
+   ],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 173,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Un provisionnement tardif ou insuffisant des expositions de crédit",
+   "categorie": "financier",
+   "description": "Le Groupe comptabilise régulièrement des provisions au titre des créances douteuses dans le cadre de son activité de financement, afin d’anticiper l’occurrence des pertes. Le montant des provisions repose sur la meilleure évaluation à date du taux de recouvrement des créances concernées.",
+   "extrait": "Un provisionnement tardif ou insuffisant des expositions de crédit pourrait avoir un effet défavorable sur les résultats du Groupe et sa situation financière",
+   "page": 174,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 174,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une variation brutale des taux d’intérêt",
+   "categorie": "financier",
+   "description": "Le Groupe réalise une part importante de ses résultats sous forme de marge nette d’intérêt et reste à ce titre exposé aux fluctuations du niveau absolu des taux d’intérêt, ainsi que de la forme de la courbe des taux, notamment dans ses activités de Banque de détail en France. Les résultats du Groupe sont donc sensibles à l’évolution des taux d’intérêt en Europe et sur d’autres marchés où le Gro…",
+   "extrait": "Une variation brutale des taux d’intérêt peut avoir un effet défavorable sur les résultats de la Banque de détail et sur la valeur du bilan",
+   "page": 174,
+   "referentiels": [],
+   "probabilite": 3,
+   "impact": 2,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 174,
+   "verification": "verifie"
+  },
+  {
+   "titre": "L’évolution et la volatilité des marchés financiers",
+   "categorie": "financier",
+   "description": "Dans le cadre de ses activités, le Groupe porte des positions sur les marchés de dette, de devises, de matières premières et d’actions, ainsi que sur des actions non cotées, des actifs immobiliers et sur d’autres types d’actifs, notamment via des contrats de produits dérivés. Le Groupe est ainsi exposé à un « risque de marché ».",
+   "extrait": "L’évolution et la volatilité des marchés financiers peuvent avoir un impact défavorable significatif sur l’activité et les résultats des activités de marché du Groupe",
+   "page": 174,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 4,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 4 : l'intitulé vise 3 dimensions (résultats, solvabilité…); vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 174,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Les fluctuations des taux de change",
+   "categorie": "financier",
+   "description": "Du fait de la politique du Groupe qui consiste à insensibiliser le ratio CET1 aux variations du cours des devises contre l’euro, les fonds propres consolidés du Groupe sont favorablement exposés en cas d’appréciation des devises contre l’euro. Ainsi, en cas d’appréciation de l’euro contre les devises, les fonds propres consolidés du Groupe seront impactés négativement.",
+   "extrait": "Les fluctuations des taux de change pourraient impacter de manière négative les résultats du Groupe",
+   "page": 175,
+   "referentiels": [
+    "Bâle III"
+   ],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 175,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Les variations de la juste valeur des portefeuilles de titres et de produits dérivés…",
+   "categorie": "financier",
+   "description": "La valeur comptable des portefeuilles de titres (sauf les titres mesurés au coût amorti), d’instruments dérivés et de certains autres actifs de Société Générale, ainsi que de sa dette propre inscrite dans son bilan, est ajustée à chaque date d’établissement de ses états financiers. Les ajustements sont effectués sur la base des évolutions de la juste valeur des actifs ou des passifs du Groupe a…",
+   "extrait": "Les variations de la juste valeur des portefeuilles de titres et de produits dérivés du Groupe et de sa dette propre sont susceptibles d’avoir une incidence négative sur la valeur nette comptable de ces actifs et passifs et par conséquent sur le résultat net et sur les capitaux propres du Groupe",
+   "page": 175,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 175,
+   "verification": "verifie"
+  },
+  {
+   "titre": "De nouvelles dégradations de la notation externe du Groupe ou de la notation…",
+   "categorie": "financier",
+   "description": "Pour le bon exercice de ses activités, le Groupe dépend des marchés financiers (marchés monétaire et obligataire) et des dépôts collectés auprès de la clientèle. En cas de difficultés d’accès au marché de la dette garantie et/ou non garantie, en raison de la situation du marché ou de facteurs spécifiques au Groupe, à des conditions jugées acceptables, sa liquidité pourrait être négativement aff…",
+   "extrait": "De nouvelles dégradations de la notation externe du Groupe ou de la notation souveraine de l’État français pourraient avoir un effet défavorable sur le coût de financement du Groupe et son accès à la liquidité",
+   "page": 175,
+   "referentiels": [
+    "Bâle III"
+   ],
+   "probabilite": 3,
+   "impact": 3,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 3 : l'intitulé vise 3 dimensions (résultats, solvabilité…).",
+   "page_citee": 175,
+   "verification": "verifie"
+  },
+  {
+   "titre": "L’accès du Groupe au financement et les coûts de ce financement",
+   "categorie": "financier",
+   "description": "À l’occasion de crises passées (telles que la crise financière de 2008, la crise de la dette souveraine de la zone euro, les tensions sur les marchés financiers issues de la crise liée à la Covid‑19 avant l’intervention des banques centrales) ou plus récemment les tensions liées aux chocs géopolitiques et celles liées en 2023 à la transition vers un régime de taux d’intérêt plus élevés, l’accès…",
+   "extrait": "L’accès du Groupe au financement et les coûts de ce financement pourraient être affectés de manière défavorable en cas de résurgence des crises financières ou de détérioration des conditions économiques",
+   "page": 176,
+   "referentiels": [],
+   "probabilite": 3,
+   "impact": 2,
+   "justification_notation": "Probabilité 3 : le texte évoque un risque déjà matérialisé ou en cours. Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 176,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une violation des systèmes d’information, notamment en cas de cyberattaque",
+   "categorie": "operationnel",
+   "description": "Les systèmes de communication et d’information du Groupe sont cruciaux pour la conduite de ses activités, cette importance étant renforcée par la généralisation de la banque à distance et la digitalisation des processus. Toute violation de ses systèmes ou des systèmes de ses partenaires externes pourrait matériellement perturber l’activité du Groupe.",
+   "extrait": "Une violation des systèmes d’information, notamment en cas de cyberattaque pourrait avoir un effet défavorable sur l’activité du Groupe, entraîner des pertes et porter atteinte à la réputation du Groupe",
+   "page": 177,
+   "referentiels": [
+    "DORA"
+   ],
+   "probabilite": 3,
+   "impact": 2,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 177,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Le Groupe est exposé au risque de fraude",
+   "categorie": "operationnel",
+   "description": "Le risque de fraude est défini comme le non‑respect intentionnel de lois, règlements ou procédures existants, qui engendre dans la plupart des cas un préjudice pour la Banque ou ses clients, et apporte au fraudeur ou à ses proches un avantage matériel ou moral, direct ou indirect. Le risque de fraude augmente intrinsèquement dans un contexte de crise (pression financière chez nos clients, tiers…",
+   "extrait": "Le Groupe est exposé au risque de fraude, qui pourrait entraîner des pertes et constituer une atteinte à sa réputation",
+   "page": 177,
+   "referentiels": [
+    "COSO"
+   ],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 177,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Les risques juridiques auxquels le Groupe est exposé",
+   "categorie": "operationnel",
+   "description": "Le Groupe et certains de ses représentants, anciens et actuels, peuvent être impliqués, dans diverses actions en justice, notamment des procédures civiles, administratives, fiscales, pénales et arbitrales. La grande majorité de ces procédures s’inscrit dans le cadre de l’activité courante du Groupe.",
+   "extrait": "Les risques juridiques auxquels le Groupe est exposé pourraient avoir un effet défavorable significatif sur sa situation financière et ses résultats",
+   "page": 177,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 177,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une défaillance opérationnelle, une interruption ou un incident d’exploitation…",
+   "categorie": "operationnel",
+   "description": "Tout dysfonctionnement, toute panne, toute interruption de service des systèmes de communication et d’information du Groupe ou des systèmes de ses partenaires externes, même bref et temporaire, pourrait entraîner des perturbations importantes dans l’activité du Groupe. De tels incidents pourraient engendrer des coûts significatifs liés à la récupération et à la vérification des informations, un…",
+   "extrait": "Une défaillance opérationnelle, une interruption ou un incident d’exploitation affectant les partenaires commerciaux du Groupe ou une défaillance des systèmes d’information pourraient avoir un effet défavorable sur l’activité du Groupe, entraîner des pertes et porter atteinte à sa réputation",
+   "page": 177,
+   "referentiels": [
+    "DORA"
+   ],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 177,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une détérioration de la réputation du Groupe",
+   "categorie": "operationnel",
+   "description": "Une organisation bénéficie d’une bonne réputation lorsque ses activités et services sont conformes ou de qualité supérieure aux attentes de ses parties prenantes tant externes (clients, investisseurs, actionnaires, régulateurs, superviseurs, fournisseurs, leaders d’opinion de type ONG, etc.) qu’internes (collaborateurs). L’image de solidité financière et d’intégrité du Groupe est primordiale af…",
+   "extrait": "Une détérioration de la réputation du Groupe pourrait affecter sa position concurrentielle, son activité et sa situation financière",
+   "page": 178,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : l'intitulé vise 3 dimensions (résultats, solvabilité…).",
+   "page_citee": 178,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une incapacité à conserver ou attirer des collaborateurs qualifiés",
+   "categorie": "operationnel",
+   "description": "Au 31 décembre 2024, le Groupe emploie près de 119 000 collaborateurs dans 62 pays. Les ressources humaines sont l’une des ressources clés du Groupe, de son modèle d’affaires et de sa création de valeur.",
+   "extrait": "Une incapacité à conserver ou attirer des collaborateurs qualifiés pourrait peser sur les performances du Groupe",
+   "page": 178,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 178,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Les modèles utilisés notamment au sein du Groupe dans la prise de décisions…",
+   "categorie": "operationnel",
+   "description": "Les modèles internes déployés au sein du Groupe pourraient s’avérer déficients sur le plan de la conception, du calibrage, de l’utilisation ou du suivi de la performance au cours du temps relevant du risque opérationnel et donc générer des résultats erronés, avec notamment des conséquences financières. Une utilisation défaillante des techniques dites d’ dans le cadre de la conception de ces mod…",
+   "extrait": "Les modèles utilisés notamment au sein du Groupe dans la prise de décisions stratégiques et dans le système de gestion des risques pourraient connaître des défaillances ou des retards de déploiement, ou s’avérer inadaptés et engendrer des pertes financières pour le Groupe",
+   "page": 178,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 178,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une détérioration de la situation de marché, et notamment une fluctuation trop…",
+   "categorie": "financier",
+   "description": "‑‑ En 2024, les activités d’assurance du Groupe représentaient un produit net bancaire de 0,7 milliard d’euros, soit 2,5% du produit net bancaire consolidé du Groupe. L’activité du Pôle Assurances du Groupe est principalement concentrée sur l’assurance‑vie.",
+   "extrait": "Une détérioration de la situation de marché, et notamment une fluctuation trop importante, à la hausse comme à la baisse, des taux d’intérêt, pourraient avoir un impact défavorable significatif sur l’activité d’assurance",
+   "page": 179,
+   "referentiels": [],
+   "probabilite": 4,
+   "impact": 3,
+   "justification_notation": "Probabilité 4 : le texte évoque un risque déjà matérialisé ou en cours; présenté en premier dans sa rubrique (ordre d'importance). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 179,
+   "verification": "verifie"
+  }
+ ]
+}

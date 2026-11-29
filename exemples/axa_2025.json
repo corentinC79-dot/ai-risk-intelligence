@@ -1,0 +1,389 @@
+{
+ "contexte": {
+  "entite": "AXA",
+  "document": "Document d'enregistrement universel 2025 d'AXA",
+  "pages": "298 à 349",
+  "debut": 298,
+  "fin": 349,
+  "source": "exemple"
+ },
+ "infos": {
+  "modele": "Moteur de règles (gratuit, sans IA)",
+  "tokens_entree": 0,
+  "tokens_sortie": 0,
+  "cout_estime_dollars": 0.0,
+  "type_entite": "assureur"
+ },
+ "risques": [
+  {
+   "titre": "Une évolution négative de la conjoncture économique et des marchés financiers, à…",
+   "categorie": "financier",
+   "description": "Nos activités, notre situation financière, nos résultats et notre solvabilité sont affectés par les fluctuations des marchés financiers mondiaux et les conditions économiques en général. Un large éventail de facteurs a eu et pourrait continuer d’avoir un impact négatif sur les perspectives de croissance économique et contribuer à la volatilité des marchés financiers, notamment : ● la survenance…",
+   "extrait": "Une évolution négative de la conjoncture économique et des marchés financiers, à l’échelle nationale, continentale ou mondiale, pourrait avoir un effet défavorable significatif sur nos activités et notre rentabilité",
+   "page": 300,
+   "referentiels": [
+    "Solvabilité II"
+   ],
+   "probabilite": 4,
+   "impact": 4,
+   "justification_notation": "Probabilité 4 : le texte évoque un risque déjà matérialisé ou en cours; présenté en premier dans sa rubrique (ordre d'importance). Impact 4 : vocabulaire d'intensité (« significatif », « important »…); menace évoquée sur la solvabilité ou la continuité.",
+   "page_citee": 300,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des variations des taux d’intérêt et des écarts de rendement (spreads) de crédit",
+   "categorie": "financier",
+   "description": "Les variations des taux d’intérêt ont une incidence directe sur la valeur de nos actifs (en particulier nos investissements à taux fixe) et notre capacité à réaliser des gains ou à éviter des pertes liées à la vente de ces actifs, ce qui affecte in fine nos revenus. De telles fluctuations peuvent également influencer directement nos résultats, notamment par le biais d’effets de décotes résultants.",
+   "extrait": "Des variations des taux d’intérêt et des écarts de rendement (spreads) de crédit pourraient avoir un effet défavorable sur la valeur de nos investissements ainsi que sur nos activités, nos résultats, notre solvabilité, notre liquidité et notre situation financière",
+   "page": 302,
+   "referentiels": [
+    "Solvabilité II"
+   ],
+   "probabilite": 2,
+   "impact": 4,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 4 : l'intitulé vise 5 dimensions (résultats, solvabilité…); menace évoquée sur la solvabilité ou la continuité.",
+   "page_citee": 302,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Les fluctuations des taux de change",
+   "categorie": "financier",
+   "description": "La diversité géographique de nos activités et le fait que d’importantes filiales du Groupe soient situées aux États‑Unis, au Royaume‑Uni, en Suisse, au Japon, à Hong Kong, et dans autres marchés internationaux nous expose à des risques liés aux fluctuations des taux de change. Une part importante de nos participations et investissements, de nos revenus et nos charges est libellée en devises aut…",
+   "extrait": "Les fluctuations des taux de change pourraient affecter significativement nos résultats, notre situation financière, notre liquidité et notre solvabilité",
+   "page": 302,
+   "referentiels": [
+    "Solvabilité II"
+   ],
+   "probabilite": 3,
+   "impact": 4,
+   "justification_notation": "Probabilité 3 : le texte évoque un risque déjà matérialisé ou en cours. Impact 4 : l'intitulé vise 4 dimensions (résultats, solvabilité…); vocabulaire d'intensité (« significatif », « important »…); menace évoquée sur la solvabilité ou la continuité.",
+   "page_citee": 302,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Une situation d’inflation ou de déflation sur nos principaux marchés",
+   "categorie": "financier",
+   "description": "Nous sommes exposés à un risque d’inflation sur certains de nos principaux marchés en raison des instruments à taux d’intérêt fixe et d’autres instruments que nous détenons, et ( de la possibilité que les règlements des sinistres et les dépenses augmentent plus vite que prévu par rapport à nos hypothèses de tarification et de revue des provisions techniques. Un niveau élevé d’inflation pourrait…",
+   "extrait": "Une situation d’inflation ou de déflation sur nos principaux marchés aurait de multiples répercussions sur le Groupe et pourrait avoir un effet négatif sur notre activité, notre solvabilité et nos résultats",
+   "page": 302,
+   "referentiels": [
+    "Solvabilité II"
+   ],
+   "probabilite": 2,
+   "impact": 4,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 4 : l'intitulé vise 3 dimensions (résultats, solvabilité…); menace évoquée sur la solvabilité ou la continuité.",
+   "page_citee": 302,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des faits allant à l’encontre de la méthodologie, des estimations et des hypothèses…",
+   "categorie": "financier",
+   "description": "Certains de nos actifs investis, notamment dans le capital‑investissement, la dette privée, les titres structurés et d’autres actifs complexes ou peu liquides, sont dépourvus de marché actif et, par conséquent, il peut être difficile ou impossible de les valoriser en se référant à des données de marché observables, qui peuvent ne pas exister ou être limitées. Ces actifs sont évalués par le biai…",
+   "extrait": "Des faits allant à l’encontre de la méthodologie, des estimations et des hypothèses sur lesquelles se fonde la Direction pour valoriser les investissements et déterminer les provisions et dépréciations pourraient avoir un effet défavorable sur nos résultats",
+   "page": 304,
+   "referentiels": [
+    "Solvabilité II"
+   ],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 304,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des conditions défavorables sur les marchés de capitaux et de crédit",
+   "categorie": "financier",
+   "description": "Les marchés de capitaux et de crédit peuvent connaître une très forte volatilité et des perturbations qui, durant certaines périodes de stress aigu, limitent la disponibilité de liquidités de marché additionnelles et la capacité d’emprunt des émetteurs, dont la Société. Le Groupe a besoin de liquidités pour couvrir les charges d’exploitation (y compris les sinistres et les rachats de police), v…",
+   "extrait": "Des conditions défavorables sur les marchés de capitaux et de crédit pourraient affecter de manière significative notre capacité à satisfaire nos besoins en liquidité, notre accès au capital ou encore augmenter le coût du capital",
+   "page": 304,
+   "referentiels": [
+    "Solvabilité II"
+   ],
+   "probabilite": 3,
+   "impact": 4,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 4 : l'intitulé vise 3 dimensions (résultats, solvabilité…); vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 304,
+   "verification": "verifie"
+  },
+  {
+   "titre": "La dégradation de la notation de notre solidité financière en tant qu’assureur et…",
+   "categorie": "financier",
+   "description": "Les notations relatives à la solidité financière des compagnies d’assurance et de réassurance, reflétant la capacité de règlement des sinistres ainsi que les notations de crédit, sont des éléments importants utilisés par le marché et les clients afin d’évaluer la compétitivité desdites compagnies. Les agences de notation révisent régulièrement leurs notations et leurs critères et méthodologies …",
+   "extrait": "La dégradation de la notation de notre solidité financière en tant qu’assureur et réassureur, ou de nos notations de crédit, pourrait porter atteinte à notre compétitivité et à nos relations avec nos créanciers ou nos cocontractants",
+   "page": 304,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 304,
+   "verification": "verifie"
+  },
+  {
+   "titre": "La situation financière et le comportement de nos cocontractants, ainsi que ceux des…",
+   "categorie": "financier",
+   "description": "Nous sommes exposés au risque que des tiers débiteurs de sommes d’argent, de titres ou d’autres actifs n’exécutent pas, ou manquent à, leurs engagements à notre égard pour cause de faillite, d’insolvabilité, de manque de liquidités, de défaillance opérationnelle, de fraude ou toute autre raison. Ces débiteurs incluent : ● des réassureurs et des cocontractants sur les marchés de capitaux auxquel…",
+   "extrait": "La situation financière et le comportement de nos cocontractants, ainsi que ceux des sponsors ou émetteurs des actifs dans lesquels nous investissons, pourraient avoir des répercussions négatives sur le Groupe",
+   "page": 304,
+   "referentiels": [
+    "COSO",
+    "Solvabilité II"
+   ],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : menace évoquée sur la solvabilité ou la continuité.",
+   "page_citee": 304,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Risques liés à l’assurance et à la réassurance incluant ceux liés à la fixation des…",
+   "categorie": "financier",
+   "description": "La rentabilité de nos activités dépend d’une variété de facteurs, au nombre desquels figurent les tendances sociales, économiques et démographiques, les prévisions de catastrophes naturelles et la budgétisation des pertes importantes, le comportement des assurés, le règlement de différends/litiges ou les décisions de justice, les changements dans la législation et la réglementation, l’inflation…",
+   "extrait": "Risques liés à l’assurance et à la réassurance incluant ceux liés à la fixation des prix, à la souscription et aux provisions Des faits allant à l’encontre des hypothèses et appréciations mises en œuvre pour établir le niveau de nos provisions, développer nos produits, fixer le prix de nos produits et calculer les mesures de valeur utilisées dans notre secteur d’activité pourraient avoir des répercussions importantes sur nos résultats",
+   "page": 306,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 306,
+   "verification": "verifie"
+  },
+  {
+   "titre": "La survenance de catastrophes naturelles ou d’origine humaine, y compris ceux…",
+   "categorie": "financier",
+   "description": "Le Groupe AXA assure des risques dans la plupart des régions du monde (Europe, Afrique, Amérique du Nord, Amérique latine et Asie‑Pacifique), régions qui sont toutes exposées aux catastrophes naturelles et aux catastrophes d’origine humaine décrites ci‑dessous : . Celles‑ci comprennent des événements tels que les ouragans, tornades, tempêtes, orages de grêle, tremblements de terre, éruptions vo…",
+   "extrait": "La survenance de catastrophes naturelles ou d’origine humaine, y compris ceux résultant de l’évolution des conditions météorologiques, de maladies et du changement climatique, pourrait avoir des répercussions défavorables sur notre situation financière, notre rentabilité ainsi que nos flux de trésorerie",
+   "page": 306,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 306,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Le Groupe est exposé aux risques liés au changement climatique et au développement…",
+   "categorie": "financier",
+   "description": "Nous sommes exposés à des risques liés au changement climatique qui pourraient impacter les marchés ainsi que notre souscription, nos réserves et nos opérations, tout en accentuant les risques réputationnels et juridiques évoqués plus en détail ci‑dessous. De plus, nous sommes exposés aux risques connexes, tels que la perte de biodiversité (par exemple, lorsque le changement climatique affecte …",
+   "extrait": "Le Groupe est exposé aux risques liés au changement climatique et au développement durable à la fois directement par ses propres opérations et indirectement par ses activités d’assurance et d’investissement",
+   "page": 308,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 308,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Nos programmes de gestion des risques et nos stratégies de couverture",
+   "categorie": "financier",
+   "description": "Nous avons recours à des stratégies de gestion des risques, dont la réassurance pour compte propre et le recours aux marchés financiers (y compris via les obligations catastrophes, ou cat bonds), afin d’éviter, limiter ou mitiger nos pertes et passifs. Une défaillance de l’une de nos stratégies de gestion des risques, ou incapacité à revoir ou adapter nos stratégies de gestion des risques, pour…",
+   "extrait": "Nos programmes de gestion des risques et nos stratégies de couverture pourraient ne pas suffire à nous protéger contre l’ensemble de notre exposition ou des pertes que nous nous efforçons d’atténuer",
+   "page": 308,
+   "referentiels": [],
+   "probabilite": 3,
+   "impact": 3,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 308,
+   "verification": "verifie"
+  },
+  {
+   "titre": "La réassurance",
+   "categorie": "financier",
+   "description": "L’exposition nette du Groupe pourrait s’accroître si nous ne sommes pas en mesure de conclure des types adéquats d’accords de réassurance/rétrocession pour des montants adéquats, que ce soit en raison de la pression sur les prix (par exemple dans un contexte de durcissement du marché), de la capacité limitée du marché, en réponse à des catastrophes (y compris les pertes subies par nos assureurs…",
+   "extrait": "La réassurance peut s’avérer indisponible ou trop chère et ne pas être adéquate pour nous prémunir des pertes, en particulier dans le contexte des activités cycliques d’assurance et de réassurance Dommages",
+   "page": 308,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 308,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des cyberattaques ou d’autres atteintes à la sécurité de nos données, systèmes ou…",
+   "categorie": "operationnel",
+   "description": "En dépit de la mise en place par le Groupe de diverses mesures de sécurité, les données, les systèmes et technologies du Groupe, ainsi que les services (y compris les services mobiles et de cloud) que nous fournissons ou dont nous dépendons pourraient faire face aux risques suivants : ● cyberattaques, intrusions électroniques non autorisées et autres interruptions ou perturbations des transmiss…",
+   "extrait": "Des cyberattaques ou d’autres atteintes à la sécurité de nos données, systèmes ou technologies, ou ceux de nos fournisseurs tiers, pourraient perturber nos activités, nuire à notre réputation ou entraîner des pertes financières importantes et nous exposer à de potentielles sanctions réglementaires",
+   "page": 310,
+   "referentiels": [
+    "DORA"
+   ],
+   "probabilite": 3,
+   "impact": 3,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 310,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des défaillances de notre infrastructure opérationnelle existante, ou notre incapacité…",
+   "categorie": "operationnel",
+   "description": "En plus des cybermenaces et des risques de sécurité, nous faisons face à des risques opérationnels plus généraux liés à notre environnement commercial, et nous pourrions subir des pertes dues à des risques directs (concernant nos propres systèmes) ou indirects (concernant les systèmes ou services de tiers). En particulier, notre activité dépend fortement du bon fonctionnement de nos systèmes TI…",
+   "extrait": "Des défaillances de notre infrastructure opérationnelle existante, ou notre incapacité à l’adapter à l’intelligence artificielle ou aux nouvelles technologies ou à les intégrer, pourraient affecter notre activité et notre rentabilité",
+   "page": 310,
+   "referentiels": [
+    "DORA",
+    "AI Act"
+   ],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 310,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Nous exerçons nos activités au moyen d’accords avec des tiers, notamment des…",
+   "categorie": "operationnel",
+   "description": "Nous avons conclu des accords avec des prestataires de services tiers afin d’externaliser une grande variété de services nécessaires aux activités suivantes : ● l’exercice opérationnel quotidien de nos activités d’assurance et de réassurance (notamment la gestion des polices, les services liés aux sinistres et à l’évaluation des titres, la gestion d’actifs et les services de conseil ainsi que d…",
+   "extrait": "Nous exerçons nos activités au moyen d’accords avec des tiers, notamment des délégations de pouvoirs en matière de souscription, de gestion des sinistres, de gestion d’actifs et d’investissement, ce qui nous expose à des risques opérationnels et réglementaires et pourrait avoir un effet négatif significatif sur notre activité, nos résultats et notre situation financière",
+   "page": 312,
+   "referentiels": [
+    "DORA",
+    "COSO"
+   ],
+   "probabilite": 2,
+   "impact": 4,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 4 : l'intitulé vise 4 dimensions (résultats, solvabilité…); vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 312,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des processus ou contrôles inadéquats ou défaillants, des facteurs humains ou des…",
+   "categorie": "operationnel",
+   "description": "Nous sommes également exposés à des risques découlant d’éventuelles défaillances ou du non‑respect des politiques du Groupe et des entités concernant des questions telles que les contrôles et procédures internes et les règles d’informations financières, ainsi que de la mauvaise conduite ou de la négligence et de la fraude des salariés. Nous pourrions également être touchés par des événements ex…",
+   "extrait": "Des processus ou contrôles inadéquats ou défaillants, des facteurs humains ou des événements extérieurs peuvent nuire à notre rentabilité, à notre réputation ou à notre efficacité opérationnelle",
+   "page": 312,
+   "referentiels": [
+    "COSO"
+   ],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 312,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Nous pourrions procéder à des acquisitions, des créations de co‑entreprises (joint…",
+   "categorie": "operationnel",
+   "description": "Nous réalisons des opérations de croissance externe de divers types et via différentes structures. Ces transactions comportent le risque que les hypothèses ou analyses (qu’elles proviennent du Groupe ou de ses conseillers) visant à les soutenir ou à les exécuter puissent s’avérer erronées ou incomplètes.",
+   "extrait": "Nous pourrions procéder à des acquisitions, des créations de co‑entreprises (joint ventures), des cessions, et d’autres transactions nous permettant d’étendre, de compléter, de réorganiser ou de réduire l’exposition à certains risques liés à nos activités, ce qui pourrait affecter défavorablement nos activités, notre profitabilité future, notre croissance et augmenter nos risques opérationnels",
+   "page": 312,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 312,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Nos activités ont pour cadre des environnements marqués par une forte concurrence et…",
+   "categorie": "operationnel",
+   "description": "Nous comptons parmi nos concurrents d’autres sociétés d’assurance ou de réassurance, des fonds d’investissement, des sociétés de gestion d’actifs, des sociétés de private equity, des fonds spéculatifs (hedge funds) et des banques commerciales et d’investissement, qui sont soumis pour la plupart à des réglementations différentes des nôtres et proposent des produits alternatifs à une tarification…",
+   "extrait": "Nos activités ont pour cadre des environnements marqués par une forte concurrence et des tendances évolutives qui pourraient avoir des répercussions négatives sur nos résultats et notre situation financière",
+   "page": 314,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : l'intitulé vise 3 dimensions (résultats, solvabilité…).",
+   "page_citee": 314,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Si le Groupe ou ses entités d’assurance et de réassurance ne parviennent pas à remplir…",
+   "categorie": "financier",
+   "description": "AXA et ses filiales sont exposées aux évolutions réglementaires en matière de solvabilité et d’adéquation des fonds propres, notamment Solvabilité II, qui a fait l’objet d’une revue approfondie par la Commission européenne aboutissant à des amendements actuels et proposés. Ceux‑ci incluent des modifications techniques concernant la supervision des groupes d’assurance et de réassurance et les mo…",
+   "extrait": "Si le Groupe ou ses entités d’assurance et de réassurance ne parviennent pas à remplir les exigences réglementaires de solvabilité et d’adéquation des fonds propres auxquelles ils sont soumis, notre activité, notre liquidité, nos notations, nos résultats et notre situation financière pourraient être affectés négativement de manière significative",
+   "page": 314,
+   "referentiels": [
+    "Solvabilité II"
+   ],
+   "probabilite": 2,
+   "impact": 4,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 4 : l'intitulé vise 6 dimensions (résultats, solvabilité…); vocabulaire d'intensité (« significatif », « important »…); menace évoquée sur la solvabilité ou la continuité.",
+   "page_citee": 314,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des défaillances dans la gestion et la mise en œuvre de nos initiatives stratégiques",
+   "categorie": "operationnel",
+   "description": "Le 22 février 2024, nous avons annoncé notre plan stratégique « Unlock the Future » (« le plan stratégique 2024‑2026 »). Le plan stratégique 2024‑2026 est disponible sur le site internet d’AXA et inclut, entre autres, des objectifs financiers précis.",
+   "extrait": "Des défaillances dans la gestion et la mise en œuvre de nos initiatives stratégiques pourraient avoir une incidence négative significative sur nos résultats, le cours de l’action AXA et notre compétitivité",
+   "page": 316,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 316,
+   "verification": "verifie"
+  },
+  {
+   "titre": "L’accroissement de la vigilance et la constante évolution des attentes des activistes…",
+   "categorie": "reglementaire",
+   "description": "Nous faisons face à un accroissement de la vigilance et une constante évolution des attentes des investisseurs, des clients, des régulateurs et des autres parties prenantes sur les pratiques et informations relatives à l’ESG, notamment celles liées à la gestion de l’environnement, au changement climatique, à la diversité, à l’équité, à l’inclusion et au comportement au sein du milieu profession…",
+   "extrait": "L’accroissement de la vigilance et la constante évolution des attentes des activistes et des investisseurs, ainsi que des clients, des régulateurs et d’autres parties prenantes, peuvent entraîner une pression sur notre stratégie et potentiellement des actions en justice, tout en impactant notre activité et nos résultats opérationnels",
+   "page": 318,
+   "referentiels": [],
+   "probabilite": 3,
+   "impact": 2,
+   "justification_notation": "Probabilité 3 : présenté en premier dans sa rubrique (ordre d'importance). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 318,
+   "verification": "verifie"
+  },
+  {
+   "titre": "L’évolution et la complexité de la réglementation concernant les données et…",
+   "categorie": "reglementaire",
+   "description": "La collecte, le transfert et la protection de volumes importants de données sensibles sont essentiels au bon fonctionnement de nos activités. Le Groupe fait face au risque que les données collectées par le Groupe et ses prestataires de services tiers ne soient pas traitées conformément aux notices fournies aux personnes concernées ou aux obligations imposées par celles‑ci, les régulateurs ou d’…",
+   "extrait": "L’évolution et la complexité de la réglementation concernant les données et l’intelligence artificielle pourraient accroître nos coûts et avoir des répercussions négatives sur notre activité",
+   "page": 320,
+   "referentiels": [
+    "DORA",
+    "AI Act"
+   ],
+   "probabilite": 3,
+   "impact": 2,
+   "justification_notation": "Probabilité 3 : le texte évoque un risque déjà matérialisé ou en cours. Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 320,
+   "verification": "verifie"
+  },
+  {
+   "titre": "En tant que groupe international, nous sommes localement exposés à divers risques et…",
+   "categorie": "reglementaire",
+   "description": "En tant que groupe international, nous sommes exposés localement à un large éventail de risques et défis de nature politique, réglementaire, commerciale et financière, qui incluent, par exemple : ● les droits de douane et subventions ; ● la polarisation politique ; ● les sanctions internationales à l’encontre de certains pays ou de certaines entités ; ● le risque de nationalisation et d’expropr…",
+   "extrait": "En tant que groupe international, nous sommes localement exposés à divers risques et défis de nature politique, réglementaire, financière et sociale",
+   "page": 320,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 320,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des changements en matière de droit et réglementations fiscaux, ou de leur interprétation",
+   "categorie": "reglementaire",
+   "description": "En tant qu’entreprise mondiale opérant dans de nombreuses juridictions, nous sommes soumis à divers régimes et réglementations fiscaux. Des modifications des lois, des réglementations ou des interprétations fiscales pourraient entraîner des actions administratives, des litiges, une augmentation des dépenses fiscales (y compris, sans s’y limiter, les taxes sur les rachats d’actions et autres opé…",
+   "extrait": "Des changements en matière de droit et réglementations fiscaux, ou de leur interprétation, pourraient avoir des conséquences négatives sur notre activité et nos résultats",
+   "page": 320,
+   "referentiels": [
+    "COSO"
+   ],
+   "probabilite": 2,
+   "impact": 2,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 2 : niveau par défaut (« notable »).",
+   "page_citee": 320,
+   "verification": "verifie"
+  },
+  {
+   "titre": "Des développements ayant un impact négatif sur la possibilité de recouvrer la valeur…",
+   "categorie": "reglementaire",
+   "description": "L’évaluation de nos actifs incorporels (tels que le goodwill) repose en grande partie sur des jugements subjectifs et complexes concernant des éléments intrinsèquement incertains. Des changements négatifs de ces hypothèses et jugements pourraient réduire la valeur de nos actifs et, par conséquent, celle de nos capitaux propres.",
+   "extrait": "Des développements ayant un impact négatif sur la possibilité de recouvrer la valeur des écarts d’acquisition (goodwill), l’amortissement de nos actifs incorporels ou les actifs d’impôts différés, pourraient avoir un effet défavorable significatif sur nos résultats et notre situation financière",
+   "page": 322,
+   "referentiels": [],
+   "probabilite": 2,
+   "impact": 3,
+   "justification_notation": "Probabilité 2 : niveau par défaut (« possible »). Impact 3 : vocabulaire d'intensité (« significatif », « important »…).",
+   "page_citee": 322,
+   "verification": "verifie"
+  }
+ ]
+}

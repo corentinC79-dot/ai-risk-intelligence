@@ -47,7 +47,7 @@ L'analyse et le vocabulaire doivent s'appuyer sur :
 ## Contraintes techniques et éthiques
 
 - **Langage / interface** : Python + Streamlit.
-- **IA** : API Claude (Anthropic). La clé API ne doit **jamais** être écrite dans le code ni publiée sur GitHub (utiliser un fichier `.env` ignoré par git, ou les secrets Streamlit).
+- **100 % gratuit** (décision de l'utilisateur, 29/11/2026) : moteur par défaut **sans IA** (règles). L'API Claude (payante) reste une **option facultative**, visible seulement si une clé est configurée. La clé API ne doit **jamais** être écrite dans le code ni publiée sur GitHub (utiliser un fichier `.env` ignoré par git, ou les secrets Streamlit).
 - **Données publiques uniquement** (rapports annuels publiés, actualité publique). Aucune donnée confidentielle ou personnelle.
 - **Traçabilité** : chaque risque identifié doit être **justifié par un extrait du document** (citation exacte + numéro de page). Pas d'extrait = pas de risque affiché.
 - **Assistance, pas décision** : l'outil assiste ; **un professionnel valide**. L'interface et le rapport doivent l'indiquer clairement.
@@ -63,8 +63,9 @@ L'analyse et le vocabulaire doivent s'appuyer sur :
 ## Choix techniques
 
 - **Python 3.14** + environnement virtuel `.venv/` (bibliothèques dans `requirements.txt`).
-- **Bibliothèques** : `streamlit` (interface), `anthropic` (SDK officiel Claude), `pypdf` (lecture du texte des PDF), `python-dotenv` (lecture du `.env`).
-- **Modèle** : `claude-opus-5-5` (réflexion adaptative, effort réglé explicitement).
+- **Bibliothèques** : `streamlit`, `pypdf` (+ `fonttools`), `pandas`, `altair` (graphiques), `reportlab` (PDF), `openpyxl` (Excel), `certifi` (HTTPS pour la veille) ; option IA : `anthropic`, `python-dotenv`.
+- **Option IA** : `claude-opus-5-5` (réflexion adaptative, effort réglé explicitement).
+- **Thème visuel** : `.streamlit/config.toml` (clair, bleu marine) + CSS dans `app.py`.
 - **Sorties structurées** : Claude renvoie les risques au format JSON imposé (schéma fixe), pour pouvoir les afficher dans un tableau et les réutiliser en V2/V3.
 - **Lancer l'appli** : `.venv/bin/streamlit run app.py`.
 
@@ -155,6 +156,20 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 3. **Interface** (`app.py`) : section « 5. Rapport » : champs entité / analyste, bouton « Générer le rapport », bouton de téléchargement.
 4. **Tests** dans l'appli, puis sauvegarde GitHub.
 
+## Virage « 100 % gratuit » (29/11/2026)
+
+Demande de l'utilisateur : « fais de toi-même le meilleur site gratuit ». Réalisé :
+- `moteur_regles.py` : identification sans IA. Repère les **intitulés de risques en gras** (police lue par pypdf `visitor_text`), découpe les blocs gras (numéros de section, titres de rubrique collés), ignore les en-têtes de page répétés, catégorise par mots-clés (rubrique ×5, intitulé ×2, corps ×1), détecte assureur/banque (Solvabilité II / Bâle III), note par règles explicables (base 2×2 ; P +1 matérialisé, +1 premier de rubrique, −1 peu développé ; I +1 ≥ 3 dimensions, +1 intensité, +1 solvabilité/continuité). Extrait = intitulé (vérifié par `verification.py`).
+- `synthese_regles.py` : synthèse calculée (même format que `synthese.py`).
+- `recherche.py` : V4 gratuite, recherche BM25 (passages exacts + page).
+- `signaux.py` : V5 gratuite, Google Actualités RSS (`certifi` pour HTTPS), thèmes par mots-clés, signal Fort / Faible / Neutre.
+- `exports.py` : registre Excel, sauvegarde/réouverture JSON. `glossaire.py` : référentiels et notions.
+- `exemples/` : analyses AXA et Société Générale pré-calculées (moteur gratuit), chargées par défaut.
+- `app.py` réécrit : menu de gauche (Exemple / Importer un PDF / Rouvrir une sauvegarde ; moteur Gratuit ou IA si clé), 9 onglets (Accueil, Risques, Matrice, Tableau de bord, Questions, Signaux faibles, Comparer, Rapports & exports, Glossaire). L'onglet Matrice est exécuté en premier dans le code car ses notes servent aux autres onglets.
+- Résultats moteur gratuit : AXA 26 risques, 26/26 vérifiés (3 critiques, 6 élevés, 17 modérés) ; SG 24 risques, 24/24 (3/3/18).
+- Tests : `tests/test_gratuit.py` 21/21 (faux URD généré avec reportlab), + 20/20, 23/23, 8/8 ; test de l'appli en mode test (exemples, import PDF gratuit, question, rapport, exports) et vérification visuelle (accueil, tableau de bord, veille : 40 articles, 3 signaux faibles).
+- `README.md` rédigé (méthode, résultats, installation, tests, limites).
+
 ## État d'avancement
 
 - [x] Cahier des charges rédigé.
@@ -190,7 +205,7 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 - [x] V3 — étape 3 : section « 5. Rapport Risk Management (PDF) » dans `app.py` : champs « Entité analysée » (obligatoire, bouton grisé sinon) et « Analyste » ; bouton « Générer le rapport » (synthèse Claude puis PDF, résultat gardé en mémoire) ; message « Rapport prêt » avec coût ; bouton « Télécharger le rapport PDF » (nom de fichier sans accents : `rapport_risques_<entite>_<date>.pdf`) ; avertissement si les notes ou l'entité changent après la génération (« empreinte »).
   - Tests : mode test (bouton grisé sans entité, génération, téléchargement présent, avertissement après changement) et navigateur avec la copie de démonstration : OK.
   - Exemple de rapport pour l'utilisateur : `donnees/exemple_rapport_axa.pdf` (non publié sur GitHub).
-- [ ] V3 — étape 4 : test réel complet (analyse + rapport). Tenté par Claude (seul l'import simulé) le 29/11/2026 : 1er essai, analyse OK en 178 s mais résultat perdu (bug du script de test, ≈ 1,5 $ perdus) ; 2e essai bloqué : **crédit API épuisé**. À relancer après recharge du crédit (script : enregistre l'analyse dès qu'elle arrive).
+- [x] V3 — étape 4 : remplacée par le test complet de la version gratuite (voir « Virage 100 % gratuit »). L'ancien test IA reste possible si l'utilisateur recharge son crédit. Tenté par Claude (seul l'import simulé) le 29/11/2026 : 1er essai, analyse OK en 178 s mais résultat perdu (bug du script de test, ≈ 1,5 $ perdus) ; 2e essai bloqué : **crédit API épuisé**. À relancer après recharge du crédit (script : enregistre l'analyse dès qu'elle arrive).
   - Ajout : message clair en français quand le crédit API est épuisé (`analyse.py`).
 
 ## Idées pour plus tard
@@ -198,3 +213,5 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 - L'utilisateur n'est pas encore professionnel du risque : l'outil lui servira pendant ses études. Expliquer les notions métier (probabilité, impact, appétence au risque…) quand elles apparaissent.
 - [x] Test manuel de l'utilisateur dans l'appli : OK (« parfait pour un début »).
 - [x] Code sur GitHub : dépôt **privé** https://github.com/corentinC79-dot/ai-risk-intelligence (branche `main`). Identité git du dépôt : `corentinC79-dot` + e-mail anonyme GitHub (noreply). Connexion via `gh` (déjà faite). Pour sauvegarder : commit puis `git push`.
+
+- **Prochaines étapes possibles** : mise en ligne sur Streamlit Community Cloud (l'utilisateur doit connecter son compte GitHub ; dépôt privé pour l'instant), rendre le dépôt public une fois prêt.

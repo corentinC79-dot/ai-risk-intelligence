@@ -6,3 +6,6 @@ fonttools      # aide pypdf à lire certaines polices (évite des avertissements
 python-dotenv  # lecture de la clé API dans le fichier .env
 pandas         # tableaux de résultats
 reportlab      # création du rapport PDF (V3)
+certifi        # certificats HTTPS pour lire les flux d actualites (V5)
+openpyxl       # export Excel du registre des risques
+altair         # graphiques
