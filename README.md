@@ -4,6 +4,8 @@
 
 L'outil lit le chapitre « Facteurs de risque » d'un document d'enregistrement universel (URD), identifie les risques **financiers, opérationnels et réglementaires**, les relie aux référentiels (COSO, ISO 31000, Bâle III, Solvabilité II, DORA, AI Act), propose une **matrice de criticité**, surveille l'**actualité** et produit un **rapport PDF** et un **registre Excel**.
 
+### 👉 [Essayer la démo en ligne](https://ai-risk-intelligence.streamlit.app) — gratuit, sans inscription
+
 > ⚠️ **Outil d'aide à l'analyse.** Il assiste, un professionnel valide. Données publiques uniquement.
 
 ---
@@ -127,7 +129,7 @@ tests/              tests automatiques
 - [x] V3 — rapport exportable (PDF, Excel)
 - [x] V4 — questions au document (recherche sourcée)
 - [x] V5 — signaux faibles dans l'actualité
-- [ ] Mise en ligne de la démo (Streamlit Community Cloud, gratuit)
+- [x] Mise en ligne de la démo : https://ai-risk-intelligence.streamlit.app (Streamlit Community Cloud, gratuit)
 
 ---
 

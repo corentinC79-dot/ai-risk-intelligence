@@ -55,10 +55,10 @@ L'analyse et le vocabulaire doivent s'appuyer sur :
 
 ## Critères de réussite
 
-- [ ] Démo accessible en ligne (ex. Streamlit Community Cloud).
-- [ ] Code publié sur GitHub.
-- [ ] README expliquant la **méthode** (comment les risques sont identifiés, notés et sourcés, lien avec les référentiels, limites de l'outil).
-- [ ] Testé sur **2 à 3 rapports annuels réels**.
+- [x] Démo accessible en ligne : https://ai-risk-intelligence.streamlit.app
+- [x] Code publié sur GitHub (public).
+- [x] README expliquant la **méthode** (comment les risques sont identifiés, notés et sourcés, lien avec les référentiels, limites de l'outil).
+- [x] Testé sur **2 à 3 rapports annuels réels** (AXA, Société Générale).
 
 ## Choix techniques
 
@@ -212,6 +212,8 @@ Demande de l'utilisateur : « fais de toi-même le meilleur site gratuit ». Ré
 - **Refonte visuelle de l'appli** (demandée par l'utilisateur : « un site très beau »), à faire après les fonctionnalités. Pistes : thème Streamlit personnalisé (`.streamlit/config.toml` : couleurs, police), en-tête soigné, cartes pour les indicateurs, matrice plus graphique, mise en page par onglets (Import · Risques · Matrice · Rapport). Garder l'avertissement « un professionnel valide » bien visible.
 - L'utilisateur n'est pas encore professionnel du risque : l'outil lui servira pendant ses études. Expliquer les notions métier (probabilité, impact, appétence au risque…) quand elles apparaissent.
 - [x] Test manuel de l'utilisateur dans l'appli : OK (« parfait pour un début »).
-- [x] Code sur GitHub : dépôt **privé** https://github.com/corentinC79-dot/ai-risk-intelligence (branche `main`). Identité git du dépôt : `corentinC79-dot` + e-mail anonyme GitHub (noreply). Connexion via `gh` (déjà faite). Pour sauvegarder : commit puis `git push`.
+- [x] Code sur GitHub : dépôt **public** (depuis le 29/11/2026) https://github.com/corentinC79-dot/ai-risk-intelligence (branche `main`). Identité git du dépôt : `corentinC79-dot` + e-mail anonyme GitHub (noreply). Connexion via `gh` (déjà faite). Pour sauvegarder : commit puis `git push`.
 
-- **Prochaines étapes possibles** : mise en ligne sur Streamlit Community Cloud (l'utilisateur doit connecter son compte GitHub ; dépôt privé pour l'instant), rendre le dépôt public une fois prêt.
+- [x] **Démo en ligne** (29/11/2026) : https://ai-risk-intelligence.streamlit.app (Streamlit Community Cloud, compte de l'utilisateur, déploiement automatique à chaque `git push` sur `main`). Vérifiée en ligne : exemple AXA (26 risques, 26/26 vérifiés), veille (40 articles), rapport PDF + Excel + sauvegarde générés sans erreur.
+- [x] Dépôt GitHub rendu **public** à la demande de l'utilisateur (historique vérifié : aucune clé, aucun PDF).
+- **Critères de réussite atteints** : démo en ligne ✅, code sur GitHub ✅, README avec la méthode ✅, tests sur 2 rapports réels ✅ (AXA, Société Générale ; un 3e rapport serait un plus).
