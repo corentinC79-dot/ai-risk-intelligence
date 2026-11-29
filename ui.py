@@ -24,7 +24,7 @@ CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 html, body, [class*="css"], .stMarkdown, button, input, textarea, select {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important; }
-.block-container {padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1280px;}
+.block-container {padding-top: 3.2rem; padding-bottom: 3rem; max-width: 1280px;}
 @media (max-width: 640px) {.block-container {padding-top: 3.6rem;} .entete h1 {font-size:1.45rem;}}
 h1, h2, h3 {letter-spacing: -0.01em; color: #1a2433;}
 
