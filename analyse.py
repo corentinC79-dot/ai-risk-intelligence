@@ -99,6 +99,9 @@ def appeler_claude(consignes, message, schema, effort=EFFORT):
     except anthropic.RateLimitError:
         raise ErreurAnalyse("Trop de demandes en peu de temps : attends une minute et réessaie.")
     except anthropic.BadRequestError as e:
+        if "credit balance" in str(e.message).lower():
+            raise ErreurAnalyse("Crédit API épuisé : recharge ton compte sur console.anthropic.com "
+                                "(rubrique « Plans & Billing »), puis relance l'analyse.")
         raise ErreurAnalyse(f"Demande refusée par l'API : {e.message}")
     except anthropic.APIConnectionError:
         raise ErreurAnalyse("Pas de connexion à l'API : vérifie ta connexion internet.")

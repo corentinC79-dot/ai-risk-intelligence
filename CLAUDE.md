@@ -190,7 +190,8 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 - [x] V3 — étape 3 : section « 5. Rapport Risk Management (PDF) » dans `app.py` : champs « Entité analysée » (obligatoire, bouton grisé sinon) et « Analyste » ; bouton « Générer le rapport » (synthèse Claude puis PDF, résultat gardé en mémoire) ; message « Rapport prêt » avec coût ; bouton « Télécharger le rapport PDF » (nom de fichier sans accents : `rapport_risques_<entite>_<date>.pdf`) ; avertissement si les notes ou l'entité changent après la génération (« empreinte »).
   - Tests : mode test (bouton grisé sans entité, génération, téléchargement présent, avertissement après changement) et navigateur avec la copie de démonstration : OK.
   - Exemple de rapport pour l'utilisateur : `donnees/exemple_rapport_axa.pdf` (non publié sur GitHub).
-- [ ] V3 — étape 4 : test réel complet par l'utilisateur (analyse + rapport).
+- [ ] V3 — étape 4 : test réel complet (analyse + rapport). Tenté par Claude (seul l'import simulé) le 29/11/2026 : 1er essai, analyse OK en 178 s mais résultat perdu (bug du script de test, ≈ 1,5 $ perdus) ; 2e essai bloqué : **crédit API épuisé**. À relancer après recharge du crédit (script : enregistre l'analyse dès qu'elle arrive).
+  - Ajout : message clair en français quand le crédit API est épuisé (`analyse.py`).
 
 ## Idées pour plus tard
 - **Refonte visuelle de l'appli** (demandée par l'utilisateur : « un site très beau »), à faire après les fonctionnalités. Pistes : thème Streamlit personnalisé (`.streamlit/config.toml` : couleurs, police), en-tête soigné, cartes pour les indicateurs, matrice plus graphique, mise en page par onglets (Import · Risques · Matrice · Rapport). Garder l'avertissement « un professionnel valide » bien visible.
