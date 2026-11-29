@@ -129,6 +129,30 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 4. **Tests** : affichage en mode test (sans appel payant), puis analyses réelles AXA + Société Générale (≈ 1 $ chacune).
 5. Sauvegarde sur GitHub.
 
+## Plan détaillé de la V3 — rapport Risk Management exportable
+
+**Choix validés par l'utilisateur** : export **PDF** ; **synthèse rédigée par l'IA** en tête du rapport, marquée « projet rédigé par l'IA, à valider ».
+
+**Principe** : le rapport reprend l'état de l'appli **au moment de l'export**, y compris les notes corrigées par l'analyste. Les corrections se font donc dans l'appli avant d'exporter (le PDF n'est pas modifiable).
+
+**Contenu du rapport** :
+1. Page de garde : entité analysée, document source, pages analysées, date, analyste (facultatif).
+2. Avertissement : outil d'aide, résultats à valider par un professionnel, données publiques.
+3. **Synthèse** (IA) : principaux constats, risques critiques et élevés, points d'attention. Rédigée **uniquement** à partir des risques retenus et de leurs notes finales.
+4. Méthodologie : ciblage du chapitre, catégories, règles de preuve, vérification automatique des extraits, échelles de notation, référentiels, modèle utilisé.
+5. Matrice de criticité 4×4 colorée.
+6. Classement des risques (rang, criticité, P × I, notes IA / ajustées, catégorie).
+7. Fiches détaillées : description, extrait cité + page + statut de vérification, référentiels, notation et justification (avec la note d'origine de l'IA si ajustée).
+8. Annexes : risques écartés (extrait introuvable), échelles.
+
+**Choix techniques** : bibliothèque `reportlab` (PDF en Python) ; police Helvetica intégrée (aucun fichier de police à fournir, fonctionne aussi en ligne) avec nettoyage des caractères qu'elle ne sait pas afficher (émojis, ≈, ≥…).
+
+Étapes, dans l'ordre :
+1. **Synthèse** (`synthese.py` + consignes dans `prompts.py`) : appel à Claude sur la liste des risques retenus (≈ quelques centimes). Test réel.
+2. **PDF** (`rapport_pdf.py`) : construction du rapport ; tests gratuits à partir d'un résultat enregistré (relecture du texte du PDF + vérification visuelle).
+3. **Interface** (`app.py`) : section « 5. Rapport » : champs entité / analyste, bouton « Générer le rapport », bouton de téléchargement.
+4. **Tests** dans l'appli, puis sauvegarde GitHub.
+
 ## État d'avancement
 
 - [x] Cahier des charges rédigé.
@@ -156,6 +180,7 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
   - Tests : affichage en mode test sans erreur ; vérification visuelle dans le navigateur avec une copie de démonstration (résultat AXA chargé automatiquement) : modification de R8 (P 1 → 3) → 1/24 ajustée, R8 déplacé dans la matrice, compteurs mis à jour ; retour aux notes IA → 0/24.
 - [x] V2 — étape 4 : testée par l'utilisateur dans l'appli : « la base est bien ». Détails (nombre de risques, Solvabilité II cité ou non) non relevés.
 - **V2 terminée.**
+- [ ] V3 — plan validé (PDF + synthèse IA). Étape 1 à faire : `synthese.py`.
 
 ## Idées pour plus tard
 - **Refonte visuelle de l'appli** (demandée par l'utilisateur : « un site très beau »), à faire après les fonctionnalités. Pistes : thème Streamlit personnalisé (`.streamlit/config.toml` : couleurs, police), en-tête soigné, cartes pour les indicateurs, matrice plus graphique, mise en page par onglets (Import · Risques · Matrice · Rapport). Garder l'avertissement « un professionnel valide » bien visible.
