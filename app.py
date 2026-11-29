@@ -5,11 +5,15 @@ V1 : importer un PDF, choisir les pages à analyser, puis faire identifier
 les risques par Claude (chaque risque avec son extrait source et sa page).
 V2 : matrice de criticité probabilité × impact (notes proposées par l'IA,
 corrigeables par l'analyste).
+V3 : rapport Risk Management exportable en PDF, avec synthèse rédigée par l'IA.
 
 Lancer l'appli : .venv/bin/streamlit run app.py
 """
 
 import io
+import re
+import unicodedata
+from datetime import date
 
 import pandas as pd
 import streamlit as st
@@ -19,6 +23,8 @@ from criticite import NOTES_POSSIBLES, classement, evaluer, matrice, niveau, num
 from verification import INTROUVABLE, PAGE_CORRIGEE, VERIFIE, verifier_extraits
 from lecture_pdf import estimer_tokens, extraire_pages, resume_lecture, suggerer_plage
 from prompts import ECHELLE_IMPACT, ECHELLE_PROBABILITE, NIVEAUX
+from rapport_pdf import generer_rapport_pdf
+from synthese import rediger_synthese
 
 def nombre(n):
     """Écrit un nombre à la française : 4553810 -> "4 553 810"."""
@@ -316,3 +322,60 @@ st.dataframe(pd.DataFrame([{
     "Catégorie": libelles[r["categorie"]],
 } for rang, r in enumerate(classement(evalues), start=1)]), hide_index=True, width="stretch")
 st.caption("À score égal, le risque dont l'impact est le plus fort est classé devant.")
+
+
+# --- 5. Rapport PDF (V3) -------------------------------------------------------
+st.header("5. Rapport Risk Management (PDF)")
+st.write("Le rapport reprend **l'état actuel de la page**, y compris tes corrections de notes. "
+         "Fais tes ajustements dans la section 4 **avant** de générer le rapport.")
+
+col_entite, col_analyste = st.columns(2)
+entite = col_entite.text_input("Entité analysée", placeholder="ex. AXA, Société Générale…")
+analyste = col_analyste.text_input("Analyste (facultatif)", placeholder="ton nom")
+
+# "Empreinte" de ce que le rapport doit refléter : si les notes ou le nom de
+# l'entité changent, la synthèse déjà rédigée n'est plus à jour.
+empreinte = (cle_analyse, entite.strip(),
+             tuple((r["id"], r["probabilite"], r["impact"]) for r in evalues))
+
+if st.button("📝 Générer le rapport", type="primary", disabled=not entite.strip(),
+             help="Rédaction de la synthèse par Claude (≈ 20 secondes, quelques centimes), "
+                  "puis mise en page du PDF."):
+    contexte = {
+        "entite": entite.strip(),
+        "analyste": analyste.strip(),
+        "document": fichier.name,
+        "pages": f"{debut} à {fin}",
+        "modele": infos["modele"],
+        "date": date.today().strftime("%d/%m/%Y"),
+    }
+    with st.spinner("Rédaction de la synthèse par Claude, puis mise en page du PDF…"):
+        try:
+            synthese, infos_synthese = rediger_synthese(evalues, contexte)
+            pdf = generer_rapport_pdf(evalues, ecartes, synthese, contexte)
+            st.session_state["rapport"] = {"empreinte": empreinte, "pdf": pdf,
+                                           "infos": infos_synthese, "synthese": synthese}
+        except ErreurAnalyse as erreur:
+            st.error(str(erreur))
+
+if not entite.strip():
+    st.caption("Indique le nom de l'entité pour pouvoir générer le rapport.")
+
+rapport = st.session_state.get("rapport")
+if rapport and rapport["empreinte"][0] == cle_analyse:
+    if rapport["empreinte"] != empreinte:
+        st.warning("Les notes ou le nom de l'entité ont changé depuis la génération : "
+                   "clique à nouveau sur « Générer le rapport » pour le mettre à jour.")
+    else:
+        st.success(f"Rapport prêt. Synthèse : {nombre(rapport['infos']['tokens_entree'])} tokens lus, "
+                   f"{nombre(rapport['infos']['tokens_sortie'])} écrits, coût estimé "
+                   f"{rapport['infos']['cout_estime_dollars']} $.")
+        if rapport["synthese"]["ids_inconnus"]:
+            st.caption(f"Numéros cités par l'IA mais inexistants, retirés de la synthèse : "
+                       f"{', '.join(rapport['synthese']['ids_inconnus'])}")
+    # Nom de fichier sans accents ni espaces : "rapport_risques_societe_generale_2026-11-29.pdf"
+    nom = unicodedata.normalize("NFKD", rapport["empreinte"][1]).encode("ascii", "ignore").decode()
+    nom = re.sub(r"[^a-z0-9]+", "_", nom.lower()).strip("_") or "entite"
+    st.download_button("⬇️ Télécharger le rapport PDF", data=rapport["pdf"],
+                       file_name=f"rapport_risques_{nom}_{date.today().isoformat()}.pdf",
+                       mime="application/pdf")
