@@ -97,6 +97,37 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 
 **Prérequis côté utilisateur** : créer une clé API sur console.anthropic.com (compte + moyen de paiement, coût de quelques centimes à quelques euros par rapport analysé), puis la coller dans un fichier `.env` (copie de `.env.example`).
 
+## Plan détaillé de la V2 — matrice de criticité
+
+**Objectif** : placer chaque risque vérifié sur une matrice probabilité × impact, avec des notes proposées par l'IA et **corrigeables par l'analyste**.
+
+**Constat de départ** (AXA, Société Générale) : les rapports présentent leurs risques **par ordre d'importance** (AXA : « par ordre de matérialité », combinant probabilité et impact ; SG : risques majeurs en premier dans chaque catégorie), mais **ne donnent aucune note chiffrée**. Les notes sont donc des propositions, à valider.
+
+**Choix validés par l'utilisateur** :
+- Échelle **4 niveaux** (grille 4×4).
+- **L'IA propose, l'analyste corrige** dans l'appli ; chaque note porte un statut « proposé par l'IA » ou « ajusté par l'analyste ».
+
+**Échelles** (à inscrire dans `prompts.py`) :
+
+| Niveau | Probabilité (horizon 1-3 ans) | Impact |
+|---|---|---|
+| 1 Faible | peu probable | effet limité, absorbable dans l'activité courante |
+| 2 Modéré | possible | effet notable sur une activité ou un résultat |
+| 3 Élevé | probable | effet significatif sur les résultats, la solvabilité ou la réputation du groupe |
+| 4 Très élevé | quasi certain ou déjà en cours | menace sur la solvabilité, la continuité ou sanction majeure |
+
+**Criticité = probabilité × impact** : 1-3 faible (vert), 4-6 modérée (jaune), 8-9 élevée (orange), 12-16 critique (rouge).
+
+**Règles de notation données à Claude** : s'appuyer uniquement sur le document (ordre de présentation, montants et sensibilités chiffrées, vocabulaire comme « significatif », mesures de maîtrise décrites) ; justification courte obligatoire ; dire quand le document donne peu d'éléments.
+
+Étapes, dans l'ordre :
+
+1. **Méthode** (`prompts.py`) : échelles et règles de notation ; schéma JSON enrichi (`probabilite`, `impact` de 1 à 4, `justification_notation`). Notation dans le **même appel** que l'identification (pas de coût supplémentaire de lecture).
+2. **Calcul** (`criticite.py`) : score, niveau, couleur ; regroupement des risques par case de la matrice. Tests gratuits dans `tests/`.
+3. **Interface** (`app.py`) : tableau éditable des notes (statut IA / analyste), matrice 4×4 colorée avec les numéros des risques (R1, R2…), classement des risques les plus critiques.
+4. **Tests** : affichage en mode test (sans appel payant), puis analyses réelles AXA + Société Générale (≈ 1 $ chacune).
+5. Sauvegarde sur GitHub.
+
 ## État d'avancement
 
 - [x] Cahier des charges rédigé.
@@ -117,5 +148,6 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 - [x] V1 — étape 5 : affichage (fait avec les étapes 3 et 4).
 - [x] V1 — étape 6 : analyses réelles dans l'appli par l'utilisateur sur AXA (assureur) et Société Générale (banque) : fonctionnent. Détails (nombre de risques, citation de Bâle III / Solvabilité II) non relevés — à noter dans le README lors de sa rédaction.
 - **V1 terminée.**
+- [ ] V2 — plan validé (échelle 4×4, IA propose / analyste corrige). Étape 1 à faire : méthode de notation dans `prompts.py`.
 - [x] Test manuel de l'utilisateur dans l'appli : OK (« parfait pour un début »).
 - [x] Code sur GitHub : dépôt **privé** https://github.com/corentinC79-dot/ai-risk-intelligence (branche `main`). Identité git du dépôt : `corentinC79-dot` + e-mail anonyme GitHub (noreply). Connexion via `gh` (déjà faite). Pour sauvegarder : commit puis `git push`.
