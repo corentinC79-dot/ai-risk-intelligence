@@ -3,6 +3,8 @@ AI Risk Intelligence — interface web (Streamlit).
 
 V1 : importer un PDF, choisir les pages à analyser, puis faire identifier
 les risques par Claude (chaque risque avec son extrait source et sa page).
+V2 : matrice de criticité probabilité × impact (notes proposées par l'IA,
+corrigeables par l'analyste).
 
 Lancer l'appli : .venv/bin/streamlit run app.py
 """
@@ -13,8 +15,10 @@ import pandas as pd
 import streamlit as st
 
 from analyse import ErreurAnalyse, analyser_risques
+from criticite import NOTES_POSSIBLES, classement, evaluer, matrice, niveau, numeroter, score
 from verification import INTROUVABLE, PAGE_CORRIGEE, VERIFIE, verifier_extraits
 from lecture_pdf import estimer_tokens, extraire_pages, resume_lecture, suggerer_plage
+from prompts import ECHELLE_IMPACT, ECHELLE_PROBABILITE, NIVEAUX
 
 def nombre(n):
     """Écrit un nombre à la française : 4553810 -> "4 553 810"."""
@@ -145,7 +149,8 @@ st.caption(f"Modèle : {infos['modele']} · {nombre(infos['tokens_entree'])} tok
            f"coût estimé : {infos['cout_estime_dollars']} $")
 
 # Règle du cahier des charges : pas d'extrait vérifié = pas de risque affiché.
-retenus = [r for r in risques if r["verification"] != INTROUVABLE]
+# Chaque risque retenu reçoit un numéro court (R1, R2…) pour la matrice.
+retenus = numeroter([r for r in risques if r["verification"] != INTROUVABLE])
 ecartes = [r for r in risques if r["verification"] == INTROUVABLE]
 
 BADGES = {VERIFIE: "✅ Vérifié", PAGE_CORRIGEE: "🔁 Page corrigée", INTROUVABLE: "❌ Introuvable"}
@@ -172,6 +177,7 @@ affiches = [r for r in retenus if r["categorie"] in choix]
 
 # Tableau récapitulatif
 tableau = pd.DataFrame([{
+    "N°": r["id"],
     "Risque": r["titre"],
     "Catégorie": libelles[r["categorie"]],
     "Page": r["page"],
@@ -184,7 +190,7 @@ st.dataframe(tableau, hide_index=True, width="stretch")
 # Détail de chaque risque avec son extrait source
 st.subheader("Justification de chaque risque")
 for r in affiches:
-    with st.expander(f"{BADGES[r['verification']].split()[0]} {r['titre']} — "
+    with st.expander(f"{BADGES[r['verification']].split()[0]} {r['id']} · {r['titre']} — "
                      f"{libelles[r['categorie']]} (page {r['page']})"):
         st.write(r["description"])
         st.markdown(f"> « {r['extrait']} »")
@@ -201,3 +207,112 @@ if ecartes:
                    "retrouvé mot pour mot dans les pages analysées. Ils ne sont pas retenus.")
         for r in ecartes:
             st.markdown(f"**{r['titre']}** (page citée : {r['page_citee']})  \n> « {r['extrait']} »")
+
+
+# --- 4. Matrice de criticité (V2) --------------------------------------------
+st.header("4. Matrice de criticité")
+st.write("Les notes de **probabilité** et d'**impact** (de 1 à 4) sont **proposées par l'IA** "
+         "à partir du document. **Corrige-les** dans le tableau si ton analyse diffère : "
+         "la matrice et le classement se mettent à jour.")
+
+with st.expander("Échelles de notation utilisées"):
+    st.table(pd.DataFrame([{
+        "Niveau": f"{n} — {NIVEAUX[n]}",
+        "Probabilité (horizon 1-3 ans)": ECHELLE_PROBABILITE[n],
+        "Impact": ECHELLE_IMPACT[n],
+    } for n in NOTES_POSSIBLES]).set_index("Niveau"))
+    st.caption("Criticité = probabilité × impact : 🟩 1-3 faible · 🟨 4-6 modérée · "
+               "🟧 8-9 élevée · 🟥 12-16 critique.")
+
+# Tableau éditable des notes. Le "numéro de version" permet de revenir aux
+# notes de l'IA : changer la clé du tableau efface les corrections.
+version = st.session_state.setdefault("version_notes", 0)
+notes_ia = pd.DataFrame([{
+    "N°": r["id"],
+    "Risque": r["titre"],
+    "Probabilité": r["probabilite"],
+    "Impact": r["impact"],
+    "Justification de l'IA": r["justification_notation"],
+} for r in retenus])
+
+notes = st.data_editor(
+    notes_ia,
+    key=f"notes_{abs(hash(cle_analyse))}_{version}",
+    hide_index=True,
+    width="stretch",
+    disabled=["N°", "Risque", "Justification de l'IA"],
+    column_config={
+        "Probabilité": st.column_config.SelectboxColumn(
+            options=list(NOTES_POSSIBLES), required=True, width="small",
+            help="1 peu probable · 2 possible · 3 probable · 4 quasi certain"),
+        "Impact": st.column_config.SelectboxColumn(
+            options=list(NOTES_POSSIBLES), required=True, width="small",
+            help="1 limité · 2 notable · 3 significatif · 4 menace majeure"),
+        "Justification de l'IA": st.column_config.TextColumn(width="large"),
+    },
+)
+if st.button("↩️ Revenir aux notes proposées par l'IA"):
+    st.session_state["version_notes"] = version + 1
+    st.rerun()
+
+# Notes finales = notes du tableau (éventuellement corrigées) ; on garde la
+# trace de la proposition de l'IA pour savoir qui a noté quoi.
+evalues = []
+for r, (_, ligne) in zip(retenus, notes.iterrows()):
+    p = int(ligne["Probabilité"]) if pd.notna(ligne["Probabilité"]) else r["probabilite"]
+    i = int(ligne["Impact"]) if pd.notna(ligne["Impact"]) else r["impact"]
+    ajuste = (p, i) != (r["probabilite"], r["impact"])
+    evalues.append(evaluer(dict(r, probabilite=p, impact=i,
+                                probabilite_ia=r["probabilite"], impact_ia=r["impact"],
+                                ajuste=ajuste)))
+
+PASTILLES = {"Critique": "🟥", "Élevée": "🟧", "Modérée": "🟨", "Faible": "🟩"}
+colonnes = st.columns(5)
+colonnes[0].metric("Notes ajustées", f"{sum(r['ajuste'] for r in evalues)}/{len(evalues)}")
+for colonne, (nom, pastille) in zip(colonnes[1:], PASTILLES.items()):
+    colonne.metric(f"{pastille} {nom}", sum(r["niveau"] == nom for r in evalues))
+
+
+def matrice_html(risques_evalues):
+    """Dessine la grille 4×4 en HTML : couleur de la case = niveau de criticité."""
+    cases = matrice(risques_evalues)
+    titres = {r["id"]: r["titre"].replace('"', "'") for r in risques_evalues}
+    style_case = ("padding:8px;border:2px solid white;text-align:center;vertical-align:middle;"
+                  "color:#1a1a1a;width:21%;height:72px;font-size:0.9em;")
+    html = ['<table style="border-collapse:collapse;width:100%;max-width:820px;margin:auto">']
+    for p in (4, 3, 2, 1):  # la probabilité la plus forte en haut
+        html.append("<tr>")
+        html.append(f'<th style="padding:6px;text-align:right;font-weight:600;width:16%">'
+                    f"P{p} — {NIVEAUX[p]}</th>")
+        for i in NOTES_POSSIBLES:
+            couleur = niveau(score(p, i))[2]
+            contenu = " ".join(
+                f'<span title="{titres[x]}" style="display:inline-block;margin:2px;padding:1px 6px;'
+                f'border-radius:8px;background:rgba(255,255,255,0.75);font-weight:600">{x}</span>'
+                for x in cases[(p, i)])
+            html.append(f'<td style="{style_case}background:{couleur}">{contenu}</td>')
+        html.append("</tr>")
+    html.append("<tr><th></th>" + "".join(
+        f'<th style="padding:6px;text-align:center;font-weight:600">I{i} — {NIVEAUX[i]}</th>'
+        for i in NOTES_POSSIBLES) + "</tr>")
+    html.append("</table>")
+    return "".join(html)
+
+
+st.subheader("Matrice probabilité × impact")
+st.caption("Lignes : probabilité (P, de bas en haut) · Colonnes : impact (I, de gauche à droite). "
+           "Survole un numéro pour voir le nom du risque.")
+st.markdown(matrice_html(evalues), unsafe_allow_html=True)
+
+st.subheader("Classement des risques par criticité")
+st.dataframe(pd.DataFrame([{
+    "Rang": rang,
+    "N°": r["id"],
+    "Risque": r["titre"],
+    "Criticité": f"{r['pastille']} {r['score']} — {r['niveau']}",
+    "P × I": f"{r['probabilite']} × {r['impact']}",
+    "Notes": (f"👤 Ajustées (IA : {r['probabilite_ia']} × {r['impact_ia']})"
+              if r["ajuste"] else "🤖 IA"),
+    "Catégorie": libelles[r["categorie"]],
+} for rang, r in enumerate(classement(evalues), start=1)]), hide_index=True, width="stretch")
+st.caption("À score égal, le risque dont l'impact est le plus fort est classé devant.")
