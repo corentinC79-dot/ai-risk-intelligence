@@ -92,7 +92,8 @@ lecture_pdf.py    → extraction du texte page par page
 analyse.py        → appel à Claude
 verification.py   → vérification des extraits dans le PDF (anti-invention)
 prompts.py        → instructions données à Claude (méthode d'analyse)
-tests/            → tests automatiques gratuits (.venv/bin/python tests/test_verification.py)
+criticite.py      → V2 : score, niveau et matrice de criticité
+tests/            → tests automatiques gratuits (.venv/bin/python tests/test_verification.py, tests/test_criticite.py)
 ```
 
 **Prérequis côté utilisateur** : créer une clé API sur console.anthropic.com (compte + moyen de paiement, coût de quelques centimes à quelques euros par rapport analysé), puis la coller dans un fichier `.env` (copie de `.env.example`).
@@ -150,6 +151,7 @@ tests/            → tests automatiques gratuits (.venv/bin/python tests/test_v
 - **V1 terminée.**
 - [x] V2 — plan validé (échelle 4×4, IA propose / analyste corrige).
 - [x] V2 — étape 1 : `prompts.py` (constantes `NIVEAUX`, `ECHELLE_PROBABILITE`, `ECHELLE_IMPACT` + section NOTATION des consignes) et schéma JSON de `analyse.py` (`probabilite`, `impact` ∈ {1,2,3,4}, `justification_notation`). Test réel sur AXA p. 300-307 : 24 risques, 24/24 extraits vérifiés, notes différenciées (8 cases distinctes, scores de 2 à 12), justifications citant le document et signalant le manque d'éléments ; 0,44 $ (39 k tokens lus, 14 k écrits). La notation allonge la réponse : prévoir ≈ 1,5 $ pour le chapitre complet d'AXA.
-- [ ] V2 — étape 2 : `criticite.py` (score, niveau, couleur, cases) + tests.
+- [x] V2 — étape 2 : `criticite.py` — `score` (P × I, refuse les notes hors 1-4), `niveau` (Faible/Modérée/Élevée/Critique + pastille + couleur), `numeroter` (R1, R2…), `evaluer`, `matrice` (16 cases), `classement` (score puis impact décroissant). `tests/test_criticite.py` : 20/20 (dont valeurs limites des seuils). Essai sur le résultat AXA p. 300-307 : 2 critiques, 6 élevés, 15 modérés, 1 faible.
+- [ ] V2 — étape 3 : interface (tableau éditable des notes, matrice 4×4 colorée, classement).
 - [x] Test manuel de l'utilisateur dans l'appli : OK (« parfait pour un début »).
 - [x] Code sur GitHub : dépôt **privé** https://github.com/corentinC79-dot/ai-risk-intelligence (branche `main`). Identité git du dépôt : `corentinC79-dot` + e-mail anonyme GitHub (noreply). Connexion via `gh` (déjà faite). Pour sauvegarder : commit puis `git push`.
