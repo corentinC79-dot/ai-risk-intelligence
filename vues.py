@@ -123,7 +123,14 @@ def page_nouvelle_analyse():
             if suggestion:
                 st.success(f"Chapitre « Facteurs de risque » détecté : pages {suggestion[0]} à {suggestion[1]}.")
             else:
-                st.warning("Chapitre « Facteurs de risque » non détecté : indique les pages à partir du sommaire.")
+                st.error(
+                    "**Aucun chapitre « Facteurs de risque » dans ce document.** Ce n'est sans doute pas un "
+                    "**document d'enregistrement universel** (URD), mais un autre document financier "
+                    "(comptes annuels, communiqué de résultats, présentation…) : l'analyse trouvera très peu "
+                    "de risques, voire aucun.\n\n"
+                    "👉 Télécharge plutôt l'URD de l'entreprise : site de l'entreprise › Investisseurs › "
+                    "Publications › « Document d'enregistrement universel ». Si c'est bien un URD, indique "
+                    "ci-dessous les pages du chapitre des risques en t'aidant du sommaire.")
             debut_def, fin_def = suggestion or (1, min(resume["nb_pages"], 30))
             c1, c2, c3 = st.columns([1, 1, 2])
             debut = c1.number_input("De la page", 1, resume["nb_pages"], debut_def)
@@ -192,8 +199,15 @@ def page_vue_ensemble():
     a, ev = etat.analyse(), etat.evalues()
     ctx = a["contexte"]
     ui.entete("Vue d'ensemble", f"{ctx['document']} · pages {ctx['pages']}", puces_contexte())
+    if len(ev) < 5 and ctx.get("source") == "pdf":
+        # Un URD présente habituellement 15 à 40 facteurs de risque : en trouver si peu est suspect.
+        st.warning(
+            f"**Seulement {len(ev)} risque(s) trouvé(s) : c'est inhabituel.** Un document d'enregistrement "
+            "universel présente en général 15 à 40 facteurs de risque. Causes probables :\n"
+            "- le PDF n'est **pas un URD** (comptes annuels, communiqué, présentation…) ;\n"
+            "- la **plage de pages** ne couvre pas le chapitre « Facteurs de risque » (vérifie le sommaire) ;\n"
+            "- le rapport est mis en page différemment (intitulés des risques pas en gras).")
     if not ev:
-        st.warning("Aucun risque retenu pour cette analyse.")
         return
 
     nb = {n: sum(r["niveau"] == n for r in ev) for n in ui.ORDRE_NIVEAUX}
