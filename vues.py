@@ -72,7 +72,7 @@ def graphique_categories(risques, hauteur=260):
     donnees = pd.DataFrame([{"Catégorie": ui.LIBELLES[r["categorie"]], "Niveau": r["niveau"], "Score": r["score"]}
                             for r in risques])
     return alt.Chart(donnees, height=hauteur).mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5).encode(
-        x=alt.X("Catégorie:N", title=None, axis=alt.Axis(labelAngle=0)),
+        x=alt.X("Catégorie:N", title=None, axis=alt.Axis(labelAngle=0, labelOverlap=False, labelFontSize=10)),
         y=alt.Y("count():Q", title="Nombre de risques"),
         color=alt.Color("Niveau:N", scale=ECHELLE_COULEURS, sort=ui.ORDRE_NIVEAUX,
                         legend=alt.Legend(orient="bottom", title=None)),
@@ -222,7 +222,7 @@ def page_vue_ensemble():
     gauche, droite = st.columns([3, 2], gap="large")
     synthese, _ = rediger_synthese_gratuite(ev, {"document": ctx["document"], "pages": ctx["pages"]})
     with gauche:
-        st.markdown("##### Synthèse")
+        ui.titre_carte("Synthèse")
         with st.container(border=True):
             st.write(synthese["vue_ensemble"])
             if synthese["points_attention"]:
@@ -231,7 +231,7 @@ def page_vue_ensemble():
                     st.markdown(f"- {point}")
             st.caption("Synthèse calculée automatiquement à partir des risques retenus et de leurs notes.")
     with droite:
-        st.markdown("##### Matrice de criticité")
+        ui.titre_carte("Matrice de criticité")
         with st.container(border=True):
             ui.matrice_html(ev, compacte=True)
             st.caption("Nombre de risques par case (détail au survol).")
@@ -239,11 +239,11 @@ def page_vue_ensemble():
 
     gauche, droite = st.columns([3, 2], gap="large")
     with gauche:
-        st.markdown("##### Risques prioritaires")
+        ui.titre_carte("Risques prioritaires")
         ui.liste_risques(classement(ev)[:6])
         st.page_link(PAGES["registre"], label="Voir tout le registre des risques", icon=":material/arrow_forward:")
     with droite:
-        st.markdown("##### Répartition par catégorie")
+        ui.titre_carte("Répartition par catégorie")
         with st.container(border=True):
             st.altair_chart(graphique_categories(ev, 240), width="stretch")
 
@@ -341,7 +341,7 @@ def page_matrice():
                 etat.enregistrer_notes({})
                 st.rerun()
 
-    st.markdown("##### Notes de chaque risque")
+    ui.titre_carte("Notes de chaque risque")
     with st.expander("Échelles de notation"):
         st.table(pd.DataFrame([{"Niveau": f"{n} · {NIVEAUX[n]}", "Probabilité": ECHELLE_PROBABILITE[n],
                                 "Impact": ECHELLE_IMPACT[n]} for n in NOTES_POSSIBLES]).set_index("Niveau"))
@@ -431,17 +431,17 @@ def page_veille():
                    ("Signaux faibles", sum(s["signal"] == "Faible" for s in signaux), "à examiner",
                     ui.COULEURS["Élevée"]),
                    ("Sans thème de risque", sum(s["signal"] == "Neutre" for s in signaux), "actualité générale",
-                    "#b8c2cf")])
+                    "#cfc6b4")])
     st.write("")
 
     gauche, droite = st.columns([3, 2], gap="large")
     with droite:
-        st.markdown("##### Thèmes détectés")
+        ui.titre_carte("Thèmes détectés")
         themes = pd.Series([t for s in signaux for t in s["themes"]]).value_counts()
         with st.container(border=True):
             if len(themes):
                 st.altair_chart(alt.Chart(themes.rename_axis("Thème").reset_index(name="Articles"), height=230)
-                                .mark_bar(color="#e07b39", cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+                                .mark_bar(color=ui.OR_CLAIR, cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
                                 .encode(x="Articles:Q", y=alt.Y("Thème:N", sort="-x", title=None))
                                 .configure_view(strokeWidth=0), width="stretch")
             else:
@@ -449,7 +449,7 @@ def page_veille():
             st.caption("🔴 Fort : touche un risque déjà élevé ou critique · 🟠 Faible : sujet de risque peu "
                        "présent ou peu critique dans le rapport, à examiner.")
     with gauche:
-        st.markdown("##### Articles")
+        ui.titre_carte("Articles")
         voir_tout = st.toggle("Afficher aussi les articles sans thème de risque")
         icones = {"Fort": "🔴", "Faible": "🟠", "Neutre": "⚪"}
         for s in sorted(signaux, key=lambda s: ["Fort", "Faible", "Neutre"].index(s["signal"])):
@@ -495,10 +495,10 @@ def page_comparer():
 
     lignes = [{"Entreprise": nom, "Catégorie": ui.LIBELLES[r["categorie"]], "Score": r["score"]}
               for nom in (gauche, droite) for r in candidats[nom]]
-    st.markdown("##### Nombre de risques et criticité moyenne par catégorie")
+    ui.titre_carte("Nombre de risques et criticité moyenne par catégorie")
     comp = pd.DataFrame(lignes)
     g1, g2 = st.columns(2)
-    couleurs = alt.Scale(range=["#1f3a5f", "#e07b39"])
+    couleurs = alt.Scale(range=[ui.OR, ui.VIOLET])
     with g1, st.container(border=True):
         st.altair_chart(alt.Chart(comp, height=240).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
             x=alt.X("Catégorie:N", title=None, axis=alt.Axis(labelAngle=0)), xOffset="Entreprise:N",
@@ -595,12 +595,12 @@ def page_methode():
                                 "Impact": ECHELLE_IMPACT[n]} for n in NOTES_POSSIBLES]).set_index("Niveau"))
     gauche, droite = st.columns(2, gap="large")
     with gauche:
-        st.markdown("##### Référentiels")
+        ui.titre_carte("Référentiels")
         for nom, texte in REFERENTIELS.items():
             with st.expander(nom):
                 st.write(texte)
     with droite:
-        st.markdown("##### Notions clés")
+        ui.titre_carte("Notions clés")
         for nom, texte in NOTIONS.items():
             with st.expander(nom):
                 st.write(texte)

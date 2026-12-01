@@ -14,10 +14,10 @@ Criticité = probabilité × impact, soit un score de 1 à 16, rangé en 4 nivea
 
 # Chaque niveau : (score minimum, nom, pastille, couleur pour la matrice)
 NIVEAUX_CRITICITE = [
-    (12, "Critique", "🟥", "#d73027"),
-    (8, "Élevée", "🟧", "#fc8d59"),
-    (4, "Modérée", "🟨", "#fee08b"),
-    (1, "Faible", "🟩", "#91cf60"),
+    (12, "Critique", "🟥", "#e5484d"),
+    (8, "Élevée", "🟧", "#f29d5c"),
+    (4, "Modérée", "🟨", "#f4d58d"),
+    (1, "Faible", "🟩", "#9fd3a6"),
 ]
 
 NOTES_POSSIBLES = (1, 2, 3, 4)

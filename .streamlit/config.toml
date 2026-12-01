@@ -1,10 +1,11 @@
 # Thème visuel de l'appli (couleurs, police)
 [theme]
+# Même langage visuel que Ceovo : fond crème, cartes blanches, or comme couleur de marque
 base = "light"
-primaryColor = "#1f3a5f"
-backgroundColor = "#f6f8fb"
-secondaryBackgroundColor = "#e9eef5"
-textColor = "#1a2433"
+primaryColor = "#9a6a12"
+backgroundColor = "#f6f4ef"
+secondaryBackgroundColor = "#f1ede4"
+textColor = "#16130d"
 font = "sans serif"
 
 [server]
